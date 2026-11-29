@@ -12,6 +12,8 @@ ALIAS = {
     "Velociraptor": ("velociraptor", "velosiraptor", "raptor"),
     "Spinosaurus": ("spinosaurus", "espinosaurio", "spinosaurio"),
     "Parasaurolophus": ("parasaurolophus", "parasaurolofo", "parasaurolofus"),
+    "Diplodocus":(),
+    "Allosautus":()
 }
 
 def _normalizar(texto):
