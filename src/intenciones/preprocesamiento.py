@@ -5,7 +5,7 @@ from unicodedata import normalize, combining
 
 # No eliminar interrogativos, negaciones, preposiciones ni vocabulario tematico.
 PALABRAS_COMUNES = frozenset(
-    "dinosaurio dinosaurios dino dinos el la los las un una unos unas y".split()
+    "dinosaurio dinosaurios dino dinos el la los las un una unos unas y, sobre".split()
 )
 
 def limpiar_texto(texto):

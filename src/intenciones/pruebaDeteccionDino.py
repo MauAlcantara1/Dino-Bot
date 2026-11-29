@@ -4,16 +4,47 @@ from unicodedata import normalize, combining
 
 
 ALIAS = {
-    "Tyrannosaurus rex": ("tyrannosaurus rex", "tyrannosaurus", "t rex", "trex", "rex", "tiranosaurio rex", "tiranosaurio", "tyranosaurio"),
-    "Triceratops": ("triceratops", "triceratop", "triseratops", "el de tres cuernos"),
-    "Stegosaurus": ("stegosaurus", "estegosaurio", "estegosaurus", "el de las placas"),
-    "Brachiosaurus": ("brachiosaurus", "braquiosaurio", "brachiosaurio", "el de cuello largo"),
-    "Ankylosaurus": ("ankylosaurus", "anquilosaurio", "ankilosaurio", "el del mazo"),
-    "Velociraptor": ("velociraptor", "velosiraptor", "raptor"),
-    "Spinosaurus": ("spinosaurus", "espinosaurio", "spinosaurio"),
-    "Parasaurolophus": ("parasaurolophus", "parasaurolofo", "parasaurolofus"),
-    "Diplodocus":(),
-    "Allosautus":()
+    "Tyrannosaurus rex": (
+        "tyrannosaurus rex", "tyrannosaurus", "t-rex", "t rex",
+        "trex", "rex", "tiranosaurio rex", "tiranosaurio",
+        "tyranosaurio"
+    ),
+    "Triceratops": (
+        "triceratops", "triceratop", "triseratops",
+        "triseratop", "el de tres cuernos"
+    ),
+    "Stegosaurus": (
+        "stegosaurus", "estegosaurio", "estegosaurus",
+        "stegosaurio", "el de las placas"
+    ),
+    "Brachiosaurus": (
+        "brachiosaurus", "braquiosaurio", "brachiosaurio",
+        "braquiosaurus", "el de cuello largo"
+    ),
+    "Ankylosaurus": (
+        "ankylosaurus", "anquilosaurio", "ankilosaurio",
+        "anquilosaurus", "el del mazo", "el de la maza"
+    ),
+    "Velociraptor": (
+        "velociraptor", "velosiraptor", "velocirraptor",
+        "velosirraptor", "raptor"
+    ),
+    "Spinosaurus": (
+        "spinosaurus", "espinosaurio", "spinosaurio",
+        "espinosaurus", "el de la vela dorsal"
+    ),
+    "Parasaurolophus": (
+        "parasaurolophus", "parasaurolofo", "parasaurolofus",
+        "parasaurolopus", "parasaurolophus"
+    ),
+    "Diplodocus": (
+        "diplodocus", "diplodoco", "diplodokus",
+        "diplo", "el de la cola muy larga"
+    ),
+    "Allosaurus": (
+        "allosaurus", "alosaurus", "alosaurio",
+        "allosaurio", "allosautus", "alosauro"
+    )
 }
 
 def _normalizar(texto):
