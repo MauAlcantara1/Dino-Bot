@@ -12,12 +12,12 @@ def procesar_mensaje(pregunta, contexto=None):
     frase = limpiar_texto(frase_original)
     especies = detectadas or list(contexto["especies"])
     intencion = clasificar_intencion(frase)
-    # Si el visitante solo responde con el nombre, recuperar la pregunta pendiente.
+
     if intencion is None and detectadas and not any(c.isalnum() for c in frase):
         intencion = contexto.get("intencion_pendiente")
     pendiente = None
     if intencion is None:
-        respuesta = "¿Qué te gustaría saber sobre ese dinosaurio?" if especies else "No logré identificar el tema. ¿Qué te gustaría saber sobre los dinosaurios?"
+        respuesta = "¿Qué te gustaría saber sobre ese dinosaurio?" if especies else "No logré identificar el tema.¿Qué te gustaría saber sobre los dinosaurios?"
     elif not especies:
         pendiente = intencion
         respuesta = "¿Sobre qué dinosaurio quieres preguntar?"

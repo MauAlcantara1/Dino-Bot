@@ -2,7 +2,7 @@ import re
 from rapidfuzz import fuzz
 from unicodedata import normalize, combining
 
-# Alias explicitos; no comparamos la oracion completa con nombres.
+
 ALIAS = {
     "Tyrannosaurus rex": ("tyrannosaurus rex", "tyrannosaurus", "t rex", "trex", "rex", "tiranosaurio rex", "tiranosaurio", "tyranosaurio"),
     "Triceratops": ("triceratops", "triceratop", "triseratops", "el de tres cuernos"),
@@ -32,7 +32,6 @@ def extraer_multiples_dinosaurios(oracion):
             a, especie = coincidencia
             n = len(a)
         else:
-            # Solo errores de escritura de nombres largos; no borrar vocabulario comun.
             candidato = palabras[i]
             puntuaciones = sorted(
                 [(max((fuzz.ratio(candidato, a[0]) for a, e in aliases
