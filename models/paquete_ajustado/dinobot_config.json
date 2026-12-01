@@ -1,0 +1,62 @@
+{
+  "version": "DinoBot v9",
+  "fecha_utc": "2026-12-01T06:20:11.436707+00:00",
+  "modelo_inicial": "HURIDOCS/mt5-small-spanish-es",
+  "ajustado": true,
+  "especies": [
+    "Allosaurus",
+    "Ankylosaurus",
+    "Brachiosaurus",
+    "Diplodocus",
+    "Parasaurolophus",
+    "Spinosaurus",
+    "Stegosaurus",
+    "Triceratops",
+    "Tyrannosaurus rex",
+    "Velociraptor"
+  ],
+  "intenciones": [
+    "consultar_alimentacion",
+    "consultar_tamano",
+    "consultar_habitat",
+    "consultar_ubicacion_actual",
+    "consultar_habitos",
+    "consultar_epoca",
+    "consultar_anatomia",
+    "consultar_locomocion",
+    "consultar_crecimiento",
+    "consultar_descubrimiento"
+  ],
+  "top_k": 3,
+  "max_source_length": 512,
+  "max_target_length": 128,
+  "semilla": 0,
+  "epocas": 8,
+  "learning_rate": 0.0001,
+  "umbral_recuperacion": null,
+  "huella_experimento": "32076946994c0c415dcc25499d2a205a068a56848c80e78635a871cbde82fef1",
+  "versiones": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5",
+    "sentencepiece": "0.2.2",
+    "python-docx": "1.2.0",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3"
+  },
+  "best_checkpoint": "dinobot_ejecuciones/aecc7f9ebc/checkpoints/checkpoint-1000",
+  "best_eval_loss": 1.2648414373397827,
+  "libros_sha256": {
+    "DinoBot_Allosaurus_Libro_de_conocimiento.docx": "64ff84001e2dce3d0dda007b00bc63d4147c5c96fbf47a5b95094d3281f43fb7",
+    "DinoBot_Ankylosaurus_Libro_de_conocimiento.docx": "9b342dc3e34d8274be0bce03a310ae79f30ff403a93c1c639e83323a3d0bdf71",
+    "DinoBot_Brachiosaurus_Libro_de_conocimiento.docx": "4cbbb59b16576a14c5d191e3f78948b5827f4498b7cb9ee538282e7692f21b6b",
+    "DinoBot_Diplodocus_Libro_de_conocimiento.docx": "118cd24bb8c838ad79a28a541a38180a8e70203a309f9711b89fac930975294e",
+    "DinoBot_Parasaurolophus_Libro_de_conocimiento.docx": "2bc79dbbb7ad2e86726433f3cbed65bed0d73d6461cba53749bd685fc0b90df3",
+    "DinoBot_Spinosaurus_Libro_de_conocimiento.docx": "ea28ea34b99a6c1902f5abe2289e92c6a1da5270ea1aaf7e2470853d76e08bed",
+    "DinoBot_Stegosaurus_Libro_de_conocimiento.docx": "28287e7594a3bd07a21c6ec269d0e33be81294add8397818d28042a603cb304c",
+    "DinoBot_Triceratops_Libro_de_conocimiento.docx": "4538ca9336adca9f53aea32ba4c1caee0d594061b03dfac27b6dde66e99a9b5b",
+    "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento.docx": "4836275928d0727431db6dc47fd3afc7f4e5ae8643a5d38d46b90984b07f1514",
+    "DinoBot_Velociraptor_Libro_de_conocimiento.docx": "b1c54174d54479355a4aba1886c56c8d48dd572beec80b9dcf589b4dc15d5c3e"
+  }
+}
