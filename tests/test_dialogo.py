@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import pandas as pd
 
@@ -27,34 +28,42 @@ class TestDialogo(unittest.TestCase):
         self.assertIsNone(clasificar_intencion("los dinosaurios y"))
         self.assertEqual(clasificar_intencion("que comian los dinosaurios y"), "consultar_alimentacion")
 
-    def test_limpieza_en_dialogo(self):
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Dos respuestas", []))
+    def test_limpieza_en_dialogo(self, generar):
         _, _, debug = procesar_mensaje("que comian los dinosaurios t-rex y velociraptor")
         self.assertEqual(debug["texto_clasificado"], "que comian")
         self.assertEqual(debug["intencion"], "consultar_alimentacion")
         self.assertEqual(debug["especies_detectadas"], ["Tyrannosaurus rex", "Velociraptor"])
+        generar.assert_called_once_with("que comian los dinosaurios t-rex y velociraptor",
+                                       "consultar_alimentacion", ["Tyrannosaurus rex", "Velociraptor"])
 
     def test_detector(self):
         self.assertEqual(extraer_multiples_dinosaurios("¿Qué comía el T-rex?"), ("¿Qué comía?", ["Tyrannosaurus rex"]))
         self.assertEqual(extraer_multiples_dinosaurios("¿Qué comía?"), ("¿Qué comía?", []))
 
-    def test_contexto(self):
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta del modelo", []))
+    def test_contexto(self, generar):
         respuesta, estado, debug = procesar_mensaje("¿Qué comía el T-rex?")
         self.assertEqual(debug["intencion"], "consultar_alimentacion")
-        self.assertIn("car", respuesta.lower())
+        self.assertEqual(respuesta, "Respuesta del modelo")
+        generar.assert_called_once_with("¿Qué comía el T-rex?", "consultar_alimentacion", ["Tyrannosaurus rex"])
         _, estado, debug = procesar_mensaje("¿Cuánto medía?", estado)
         self.assertEqual(debug["intencion"], "consultar_tamano")
         self.assertEqual(debug["especies_contexto"], ["Tyrannosaurus rex"])
+        generar.assert_called_with("¿Cuánto medía?", "consultar_tamano", ["Tyrannosaurus rex"])
         _, _, debug = procesar_mensaje("¿En qué época vivió?", estado)
         self.assertEqual(debug["intencion"], "consultar_epoca")
         _, _, debug = procesar_mensaje("¿Cuánto medía?", contexto_inicial())
         self.assertEqual(debug["especies_contexto"], [])
 
-    def test_aclaracion(self):
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta del modelo", []))
+    def test_aclaracion(self, generar):
         _, estado, debug = procesar_mensaje("¿Qué comía?")
         self.assertEqual(debug["intencion"], "consultar_alimentacion")
         respuesta, _, debug = procesar_mensaje("T-rex", estado)
         self.assertEqual(debug["intencion"], "consultar_alimentacion")
-        self.assertIn("car", respuesta.lower())
+        generar.assert_called_once_with("¿Qué comía?", "consultar_alimentacion", ["Tyrannosaurus rex"])
+        self.assertEqual(respuesta, "Respuesta del modelo")
 
 if __name__ == "__main__":
     unittest.main()

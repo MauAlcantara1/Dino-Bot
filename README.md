@@ -8,43 +8,11 @@ La versión final busca reconocer preguntas sobre un catálogo de 8–10 dinosau
 
 Estos son los objetivos del proyecto; todavía no están implementados por completo.
 
-## Estado actual
+## Cómo responde el chat
 
-- El diccionario de especies contempla 8 dinosaurios: Tyrannosaurus rex, Triceratops, Stegosaurus, Brachiosaurus, Ankylosaurus, Velociraptor, Spinosaurus y Parasaurolophus.
-- `data/prueba.xlsx`, hoja `Ejemplos`, contiene 40 ejemplos de prueba: 20 de `consultar_alimentacion` y 20 de `consultar_tamano`. Es un conjunto inicial, no el dataset final.
-- El módulo de entrenamiento usa TF-IDF y LinearSVC. Divide los datos de ese Excel en entrenamiento y prueba con una partición aleatoria estratificada 80/20. Esa partición no sustituye al conjunto de prueba independiente que requiere la evaluación final.
-- La interfaz Gradio permite escribir mensajes, muestra las especies que detecta el módulo experimental y permite limpiar el chat.
-- La interfaz todavía no usa el clasificador de intenciones ni genera respuestas con datos paleontológicos. El historial se muestra, pero aún no se utiliza para entender preguntas de seguimiento.
-- El detector devuelve `["Especie no detectada"]` cuando no encuentra una especie. Como la interfaz recibe una lista no vacía, puede mostrar ese texto como si fuera una especie detectada; este comportamiento está pendiente de corregirse.
-- No se han publicado métricas finales ni un modelo entrenado guardado para cargar desde la interfaz.
+DinoBot detecta las especies y clasifica la intención con el modelo TF-IDF + LinearSVC guardado en `models/clasificador_intenciones.joblib`. Si falta la especie, conserva la pregunta hasta que el visitante la indique. En los mensajes siguientes puede reutilizar la especie de la conversación.
 
-## Estructura actual
-
-```text
-Dino-Bot/
-├── data/
-│   ├── diccionarios_especies.py
-│   └── prueba.xlsx
-├── documentacion/
-│   └── prueba.txt
-├── metricas/
-│   └── prueba.txt
-├── models/
-│   ├── clasificador_intenciones.py
-│   └── clasificador_intenciones.ipynb
-├── src/
-│   ├── intenciones/
-│   │   ├── entrada_texto.py
-│   │   └── pruebaDeteccionDino.py
-│   ├── interfaz/
-│   │   └── interfaz.py
-│   └── main.py
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-El notebook se conserva como material experimental y no es necesario para iniciar la interfaz. Su ejecución queda pendiente de revisar.
+Con la especie y la intención resueltas, el generador busca fragmentos en el capítulo correspondiente del libro. Usa la pregunta original, el recuperador TF-IDF de caracteres y los límites guardados en la exportación de Colab. El paquete v9 recupera hasta tres fragmentos y conserva los que caben completos en 512 tokens. El mT5 ajustado genera la respuesta con un máximo de 128 tokens. El panel de diagnóstico muestra los códigos de los fragmentos que entraron al modelo. Si se mencionan varias especies, el chat consulta cada libro por separado.
 
 ## Instalación y ejecución de la interfaz
 
@@ -66,11 +34,19 @@ Activa el entorno virtual:
 source .venv/bin/activate
 ```
 
-Instala las dependencias usadas por la interfaz y el prototipo del clasificador:
+Instala las dependencias (entorno probado con Python 3.12):
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Descomprime el archivo `paquete_ajustado.zip` que genera la celda de exportación de Colab. Desde la raíz del repositorio, si el ZIP está en esa carpeta, ejecuta:
+
+```bash
+python -m zipfile -e paquete_ajustado.zip models/paquete_ajustado
+```
+
+También puedes indicar una carpeta ya descomprimida con la variable de entorno `DINOBOT_PAQUETE`. La ruta debe contener `dinobot_config.json`, `modelo/` (pesos y tokenizer) y `resultados/conocimiento_extraido.json`. Los pesos se cargan al recibir la primera consulta resuelta. La aplicación usa CUDA si está disponible y CPU en los demás casos.
 
 Inicia la aplicación:
 
@@ -80,7 +56,7 @@ python src/main.py
 
 Gradio mostrará en la terminal la dirección local para abrir el chatbot. La aplicación se inicia con `share=False`, por lo que no solicita crear un enlace público.
 
-El archivo `requirements.txt` contiene las dependencias directas sin versiones fijadas. Antes de la entrega final, el equipo deberá probar y acordar versiones compatibles para reproducir el entorno.
+Para comprobar la instalación, pregunta «¿Qué comía el T-rex?» y luego «¿Cuánto medía?». En ambas respuestas el diagnóstico debe indicar `generada` y mostrar evidencia del libro de Tyrannosaurus rex. El botón **Limpiar conversación** reinicia la especie y la pregunta pendiente.
 
 ## Datos de prueba
 
@@ -94,28 +70,26 @@ El archivo `data/prueba.xlsx` tiene una hoja llamada `Ejemplos` y estas columnas
 | `especie` | Dinosaurio relacionado con el ejemplo |
 | `periodo` | Periodo geológico asociado |
 
-El prototipo de entrenamiento usa solamente `texto` e `intencion`. El dataset final deberá ampliarse para cubrir las 10 intenciones y separarse en datos de entrenamiento/validación y un conjunto de prueba independiente. La meta planteada es contar con al menos 200 ejemplos de entrenamiento y 50 ejemplos de prueba.
+El clasificador usa las columnas `texto` e `intencion`. En `data/prueba.xlsx` hay 300 ejemplos repartidos entre diez intenciones. El generador usa en inferencia el corpus incluido en su propio paquete de ajuste.
 
 ## Módulos principales
 
-| Ruta | Responsabilidad actual |
+| Ruta | Responsabilidad |
 |---|---|
-| `src/main.py` | Inicia la aplicación Gradio. |
-| `src/interfaz/interfaz.py` | Presenta el chat, recibe preguntas y muestra el resultado de la detección de especies. |
-| `src/intenciones/pruebaDeteccionDino.py` | Prueba la detección aproximada de nombres y alias de dinosaurios. |
-| `src/intenciones/entrada_texto.py` | Archivo vacío, reservado para el procesamiento de la entrada. |
-| `data/diccionarios_especies.py` | Contiene un diccionario de especies y alias. |
-| `models/clasificador_intenciones.py` | Carga ejemplos desde Excel y entrena el prototipo TF-IDF + LinearSVC. |
+| `src/main.py` | Inicia Gradio. |
+| `src/interfaz/interfaz.py` | Gestiona el historial y muestra el diagnóstico. |
+| `src/intenciones/dialogo.py` | Conserva el contexto y dirige las consultas al generador. |
+| `src/intenciones/pruebaDeteccionDino.py` | Reconoce especies y alias. |
+| `src/intenciones/deteccion_intencion.py` | Carga el clasificador y predice la intención. |
+| `src/intenciones/generacion.py` | Carga el paquete, selecciona evidencia y genera la respuesta. |
+| `models/clasificador_intenciones.py` | Entrena el clasificador TF-IDF + LinearSVC. |
 
 ## Pendientes para la versión final
 
-- Acordar y documentar las 10 intenciones con su propósito, respuesta y ejemplos.
-- Ampliar el dataset y documentar su etiquetado, revisión de duplicados y particiones.
-- Comparar al menos dos clasificadores con el mismo protocolo y reportar accuracy, precisión, recall, F1 macro y matriz de confusión.
-- Guardar el modelo elegido junto con su preprocesamiento e integrarlo en la aplicación.
-- Crear el módulo de respuestas con información y fuentes verificables para las especies.
-- Implementar y probar el contexto conversacional, las aclaraciones, las consultas fuera de dominio y el reinicio.
-- Completar la documentación, las métricas y las instrucciones de instalación del equipo.
+- Documentar el etiquetado y las particiones de los datos.
+- Comparar clasificadores con el mismo protocolo y reportar accuracy, precisión, recall, F1 macro y matriz de confusión.
+- Evaluar la precisión científica de las respuestas y el manejo de preguntas fuera de dominio.
+- Completar la documentación y las métricas del equipo.
 
 ## Equipo
 

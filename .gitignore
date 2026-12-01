@@ -18,3 +18,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Exportación local de Colab (pesos y resultados del ajuste)
+models/paquete_ajustado/
+paquete_ajustado.zip
