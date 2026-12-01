@@ -1,41 +1,48 @@
-from .pruebaDeteccionDino import extraer_multiples_dinosaurios
-from .deteccion_intencion import clasificar_intencion, respuestas
+from .generacion import responder_consulta
+from .pruebaDeteccionDino import ALIAS, extraer_multiples_dinosaurios
+from .deteccion_intencion import clasificar_intencion, modelo
 from .preprocesamiento import limpiar_texto
 
+
 def contexto_inicial():
-    return {"especies": [], "intencion_pendiente": None}
+    return {"especies": [], "intencion_pendiente": None, "pregunta_pendiente": None}
+
 
 def procesar_mensaje(pregunta, contexto=None):
-    """Devuelve respuesta, nuevo contexto y diagnostico sin depender de Gradio."""
-    dinosaurios_lista = ["Tyrannosaurus rex", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Velociraptor", "Spinosaurus", "Parasaurolophus", "Diplodocus", "Allosaurus"]
-    intenciones_lista = ["Alimentacion", "Tamaño", "Anatomia", "Comportamiento", "Locomocion", "Crecimiento", "Reproduccion", "Clasificacion", "Extincion"]
+    """Clasifica el texto limpio y conserva la pregunta original para el generador."""
     contexto = contexto or contexto_inicial()
     frase_original, detectadas = extraer_multiples_dinosaurios(pregunta)
     frase = limpiar_texto(frase_original)
     especies = detectadas or list(contexto["especies"])
     intencion = clasificar_intencion(frase)
-
-    if intencion is None and detectadas and not any(c.isalnum() for c in frase):
+    consulta = pregunta.strip()
+    if intencion is None and detectadas and not frase:
         intencion = contexto.get("intencion_pendiente")
-    pendiente = None
+        consulta = contexto.get("pregunta_pendiente") or consulta
+
+    nuevo_contexto = contexto_inicial()
+    nuevo_contexto["especies"] = especies
+    generacion = []
     if intencion is None:
-        pendientes_formateados = "\n".join(
-            f"- {intencion_actual}" for intencion_actual in intenciones_lista
-        )
-        respuesta = f"¿Qué te gustaría saber sobre el dinosaurio {especies}? Poseo la siguiente información: \n{pendientes_formateados}" if especies else "No logré identificar el tema.¿Qué te gustaría saber sobre los dinosaurios?"
+        if especies:
+            temas = [i.removeprefix("consultar_").replace("_", " ") for i in modelo.classes_]
+            respuesta = f"¿Qué te gustaría saber sobre {', '.join(especies)}?\n" + "\n".join(
+                f"- {tema}" for tema in temas
+            )
+        else:
+            respuesta = "¿Qué te gustaría saber sobre los dinosaurios?"
     elif not especies:
-        pendiente = intencion
-        lista_formateada = "\n".join(
-            f"- {dinosaurio}" for dinosaurio in dinosaurios_lista
-        )
-        respuesta = f"Lo siento no logre entender que dinosaurio buscas, solo dispongo informacion sobre los siguientes dinosaurios \n: {lista_formateada}"
+        nuevo_contexto.update(intencion_pendiente=intencion, pregunta_pendiente=consulta)
+        respuesta = "¿Sobre qué dinosaurio quieres saber?\n" + "\n".join(f"- {d}" for d in ALIAS)
     else:
-        respuesta = "\n".join(respuestas(intencion, d) for d in especies)
+        respuesta, generacion = responder_consulta(consulta, intencion, especies)
+
     diagnostico = {
         "texto_sin_especies": frase_original,
         "texto_clasificado": frase,
         "intencion": intencion,
         "especies_detectadas": detectadas,
         "especies_contexto": especies,
+        "generacion": generacion,
     }
-    return respuesta, {"especies": especies, "intencion_pendiente": pendiente}, diagnostico
+    return respuesta, nuevo_contexto, diagnostico

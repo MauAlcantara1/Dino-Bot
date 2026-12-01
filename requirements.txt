@@ -1,7 +1,8 @@
-# Dependencias directas de DinoBot
-# Versiones sin fijar hasta validar el entorno del equipo.
-gradio
+gradio>=6,<7
 rapidfuzz
 pandas
-scikit-learn
+scikit-learn==1.9.0
 openpyxl
+torch>=2.6,<3
+transformers==4.57.1
+sentencepiece>=0.2,<1

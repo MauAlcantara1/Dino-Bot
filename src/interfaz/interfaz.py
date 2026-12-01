@@ -20,7 +20,7 @@ with gr.Blocks() as demo:
     DinoBot = gr.Chatbot()
     msg = gr.Textbox(label="Escribe tu pregunta")
     estado = gr.State(contexto_inicial())
-    diagnostico = gr.JSON(label="Diagnóstico del clasificador (modo de pruebas)")
+    diagnostico = gr.JSON(label="Diagnóstico y fragmentos usados")
     clear = gr.Button("Limpiar conversación")
     msg.submit(
         responder,
