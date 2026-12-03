@@ -10,7 +10,7 @@ Estos son los objetivos del proyecto; todavía no están implementados por compl
 
 ## Cómo responde el chat
 
-DinoBot detecta las especies y clasifica la intención con el modelo TF-IDF + LinearSVC guardado en `models/clasificador_intenciones.joblib`. Si falta la especie, conserva la pregunta hasta que el visitante la indique. En los mensajes siguientes puede reutilizar la especie de la conversación.
+DinoBot detecta las especies y clasifica la intención con el clasificador supervisado guardado en `models/clasificador_intenciones.joblib`. Si falta la especie, conserva la pregunta hasta que el visitante la indique. En los mensajes siguientes puede reutilizar la especie de la conversación.
 
 Con la especie y la intención resueltas, el generador busca fragmentos en el capítulo correspondiente del libro. Usa la pregunta original, el recuperador TF-IDF de caracteres y los límites guardados en la exportación de Colab. El paquete v9 recupera hasta tres fragmentos y conserva los que caben completos en 512 tokens. El mT5 ajustado genera la respuesta con un máximo de 128 tokens. El panel de diagnóstico muestra los códigos de los fragmentos que entraron al modelo. Si se mencionan varias especies, el chat consulta cada libro por separado.
 
@@ -70,7 +70,13 @@ El archivo `data/prueba.xlsx` tiene una hoja llamada `Ejemplos` y estas columnas
 | `especie` | Dinosaurio relacionado con el ejemplo |
 | `periodo` | Periodo geológico asociado |
 
-El clasificador usa las columnas `texto` e `intencion`. En `data/prueba.xlsx` hay 300 ejemplos repartidos entre diez intenciones. El generador usa en inferencia el corpus incluido en su propio paquete de ajuste.
+El clasificador usa las columnas `texto` e `intencion`. En `data/prueba.xlsx` hay 324 preguntas de desarrollo repartidas entre diez intenciones. El Excel `data/DinoBot_dataset_prueba.xlsx` contiene 100 preguntas adicionales de evaluación histórica. El generador usa en inferencia el corpus incluido en su propio paquete de ajuste.
+
+## Comparación de clasificadores
+
+Desde la raíz del repositorio y con el entorno virtual activo, ejecuta `python models/clasificador_intenciones.py` para reproducir el ajuste y guardar el clasificador seleccionado. El proceso guarda el ganador en `models/clasificador_intenciones.joblib` y el otro clasificador en `models/clasificador_alternativo.joblib`. Reinicia el chat para cargarlo.
+
+Para inspeccionar las métricas, las matrices de confusión y las predicciones erróneas de cada familia, instala `python -m pip install -r requirements-experimentos.txt` y abre `python -m notebook models/clasificador_intenciones.ipynb`. El notebook usa las mismas funciones que el entrenamiento por consola. La búsqueda emplea validación cruzada anidada sobre el Excel de desarrollo. El archivo de 100 preguntas se usa únicamente en la comprobación posterior de este experimento. Ya había sido consultado en iteraciones anteriores.
 
 ## Módulos principales
 
@@ -82,12 +88,11 @@ El clasificador usa las columnas `texto` e `intencion`. En `data/prueba.xlsx` ha
 | `src/intenciones/pruebaDeteccionDino.py` | Reconoce especies y alias. |
 | `src/intenciones/deteccion_intencion.py` | Carga el clasificador y predice la intención. |
 | `src/intenciones/generacion.py` | Carga el paquete, selecciona evidencia y genera la respuesta. |
-| `models/clasificador_intenciones.py` | Entrena el clasificador TF-IDF + LinearSVC. |
+| `models/clasificador_intenciones.py` | Ajusta SVM y Naive Bayes y guarda el ganador por F1 macro. |
 
 ## Pendientes para la versión final
 
 - Documentar el etiquetado y las particiones de los datos.
-- Comparar clasificadores con el mismo protocolo y reportar accuracy, precisión, recall, F1 macro y matriz de confusión.
 - Evaluar la precisión científica de las respuestas y el manejo de preguntas fuera de dominio.
 - Completar la documentación y las métricas del equipo.
 
