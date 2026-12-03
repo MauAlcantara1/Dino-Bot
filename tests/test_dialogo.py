@@ -12,6 +12,13 @@ from intenciones.preprocesamiento import limpiar_texto
 from intenciones.deteccion_intencion import clasificar_intencion
 
 class TestDialogo(unittest.TestCase):
+    def test_habitat_y_ubicacion_actual(self):
+        for pregunta in ("¿Dónde vivían?", "¿En qué lugares habitaban?"):
+            self.assertEqual(clasificar_intencion(pregunta), "consultar_habitat")
+        for pregunta in ("¿Dónde se exhiben sus fósiles?", "¿Qué museo tiene hoy sus esqueletos?"):
+            self.assertEqual(clasificar_intencion(pregunta), "consultar_ubicacion_actual")
+        self.assertIsNone(clasificar_intencion("xilofon xilografia"))
+
     def test_dataset(self):
         datos = pd.read_excel(ROOT / "data" / "prueba.xlsx", sheet_name="Ejemplos")
         for fila in datos.itertuples():
