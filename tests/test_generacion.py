@@ -56,6 +56,23 @@ class TestGeneracion(unittest.TestCase):
 
     @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
     @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_rasgos_anatomicos_y_preguntas_especificas(self, abrir_tokenizer, abrir_modelo):
+        generador = Generador(PAQUETE_PREDETERMINADO)
+        casos = [
+            ("Parasaurolophus", "¿Tenía cresta el Parasaurolophus?", "ANAT-02"),
+            ("Parasaurolophus", "¿Tenía cresta?", "ANAT-02"),
+            ("Triceratops", "¿Cuántos cuernos tenía el Triceratops?", "ANAT-02"),
+            ("Ankylosaurus", "¿Cómo era la maza de la cola del Ankylosaurus?", "ANAT-06"),
+            ("Stegosaurus", "¿Cuántas placas tenía en la espalda el Stegosaurus?", "ANAT-03"),
+            ("Tyrannosaurus rex", "¿En qué se basa la propuesta de tejido que cubría los dientes?", "ANAT-07"),
+        ]
+        for especie, pregunta, esperado in casos:
+            with self.subTest(especie=especie, pregunta=pregunta):
+                fuentes = generador.recuperar(pregunta, especie, "consultar_anatomia")
+                self.assertEqual(fuentes[0]["id"], esperado)
+
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
     def test_fragmentos_completos_y_carga_local(self, abrir_tokenizer, abrir_modelo):
         (self.ruta / "dinobot_config.json").write_text(json.dumps(self.config), encoding="utf-8")
         (self.ruta / "resultados").mkdir()
