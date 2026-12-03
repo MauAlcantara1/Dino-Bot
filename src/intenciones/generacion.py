@@ -1,6 +1,7 @@
 """Inferencia local con el paquete ajustado que exporta DinoBot v9."""
 import json
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock
@@ -8,9 +9,39 @@ from threading import Lock
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from .preprocesamiento import limpiar_texto
+from .pruebaDeteccionDino import extraer_multiples_dinosaurios
 
 PAQUETE_PREDETERMINADO = Path(__file__).resolve().parents[2] / "models" / "paquete_ajustado"
 _bloqueo_carga = Lock()
+
+# Vocabulario de los encabezados de los libros para preguntas generales.
+_CONSULTAS_GENERALES = {
+    "consultar_alimentacion": (
+        re.compile(
+            r"que (?:come|comen|comia|comian)|"
+            r"de que se (?:alimenta|alimentan|alimentaba|alimentaban)|"
+            r"(?:cual|como) (?:es|era) su dieta"
+        ),
+        "dieta",
+    ),
+    "consultar_habitat": (
+        re.compile(r"(?:en que region|donde) (?:vivia|vivian|vivio|vivieron|habitaba|habitaban)"),
+        "distribucion antigua",
+    ),
+}
+
+
+def _tema_general(pregunta, intencion, titulos):
+    if intencion not in _CONSULTAS_GENERALES:
+        return None
+    patron, tema = _CONSULTAS_GENERALES[intencion]
+    sin_especies, _ = extraer_multiples_dinosaurios(pregunta)
+    if patron.fullmatch(limpiar_texto(sin_especies)):
+        for titulo in titulos:
+            if (limpiar_texto(titulo) + " ").startswith(tema + " "):
+                return tema
+    return None
 
 
 class Generador:
@@ -48,10 +79,15 @@ class Generador:
         if indice is None:
             return []
         vectorizador, matriz, fragmentos = indice
-        vector = vectorizador.transform([pregunta])
+        titulos = [f["texto"].partition(".")[0] for f in fragmentos]
+        tema = _tema_general(pregunta, intencion, titulos)
+        vector = vectorizador.transform([tema or pregunta])
         if not vector.nnz:
             return []
         scores = cosine_similarity(vector, matriz).ravel()
+        if tema:
+            por_titulo = cosine_similarity(vector, vectorizador.transform(titulos)).ravel()
+            scores = (por_titulo + scores) / 2
         orden = np.argsort(-scores, kind="stable")[:self.top_k]
         return [
             {**fragmentos[i], "similitud": float(scores[i])}

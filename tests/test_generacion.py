@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from intenciones.generacion import cargar_generador, responder_consulta
+from intenciones.generacion import Generador, PAQUETE_PREDETERMINADO, cargar_generador, responder_consulta
 
 
 class TestGeneracion(unittest.TestCase):
@@ -26,6 +26,25 @@ class TestGeneracion(unittest.TestCase):
 
     def consultar(self, pregunta):
         return responder_consulta(pregunta, "consultar_anatomia", ["Triceratops"])
+
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_recuperacion_en_los_libros(self, abrir_tokenizer, abrir_modelo):
+        generador = Generador(PAQUETE_PREDETERMINADO)
+        rex = "Tyrannosaurus rex"
+        casos = [
+            ("¿Qué comía el T. rex?", rex, "alimentacion", "ALIM-01"),
+            ("¿Qué comía Tyrannosaurus rex?", rex, "alimentacion", "ALIM-01"),
+            ("¿Qué comía?", rex, "alimentacion", "ALIM-01"),
+            ("¿El T. rex comía a otros de su especie?", rex, "alimentacion", "ALIM-06"),
+            ("¿Qué comían el T-rex y el triceratops?", "Triceratops", "alimentacion", "ALIM-01"),
+            ("donde vivia el t-rex y el triceratops", rex, "habitat", "HAB-01"),
+            ("donde vivia el t-rex y el triceratops", "Triceratops", "habitat", "HAB-01"),
+        ]
+        for pregunta, especie, tema, esperado in casos:
+            with self.subTest(pregunta=pregunta, especie=especie):
+                fuentes = generador.recuperar(pregunta, especie, f"consultar_{tema}")
+                self.assertEqual(fuentes[0]["id"], esperado)
 
     def test_paquete_ausente_o_sin_ajuste(self):
         _, diag = self.consultar("¿Cuántos cuernos tenía?")
