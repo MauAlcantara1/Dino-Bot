@@ -44,6 +44,41 @@ def _tema_general(pregunta, intencion, titulos):
     return None
 
 
+_PALABRAS_FUNCIONALES = frozenset(
+    "a al como con cual cuales de del donde e el en entre era eran es esa ese esta este "
+    "hay la las lo los o para por que se si son su sus tenia tenian tiene tienen un una y".split()
+)
+
+
+def _terminos_de_titulo(texto):
+    return set(limpiar_texto(texto).split()) - _PALABRAS_FUNCIONALES
+
+
+def _puntuar_rasgos(pregunta, titulos, scores):
+    sin_especies, _ = extraer_multiples_dinosaurios(pregunta)
+    consulta = _terminos_de_titulo(sin_especies)
+    if not consulta:
+        return scores
+    encabezados = [_terminos_de_titulo(titulo) for titulo in titulos]
+    # Si hay un apartado de cantidad para el rasgo, priorizarlo frente a
+    # encabezados que solo describen su forma o su posición.
+    if consulta & {"cuantos", "cuantas"}:
+        cantidades = [p for p in encabezados if "numero" in p and consulta & p]
+        if cantidades:
+            consulta.add("numero")
+            encabezados = [p if p in cantidades else set() for p in encabezados]
+    for i, palabras in enumerate(encabezados):
+        comunes = consulta & palabras
+        cobertura = len(comunes) / len(consulta)
+        # Un encabezado genérico como «Dientes» no debe desplazar un pasaje
+        # que explique el tejido que los cubría. Exigimos al menos la mitad
+        # de los términos de la consulta antes de usar el título.
+        if cobertura >= 0.5:
+            coincidencia = cobertura * len(comunes) / len(palabras)
+            scores[i] += (1 - scores[i]) * coincidencia
+    return scores
+
+
 class Generador:
     def __init__(self, ruta):
         config = json.loads((ruta / "dinobot_config.json").read_text(encoding="utf-8"))
@@ -88,6 +123,8 @@ class Generador:
         if tema:
             por_titulo = cosine_similarity(vector, vectorizador.transform(titulos)).ravel()
             scores = (por_titulo + scores) / 2
+        elif intencion == "consultar_anatomia":
+            scores = _puntuar_rasgos(pregunta, titulos, scores)
         orden = np.argsort(-scores, kind="stable")[:self.top_k]
         return [
             {**fragmentos[i], "similitud": float(scores[i])}
