@@ -9,7 +9,9 @@ modelo = load(BASE_DIR / "models" / "clasificador_intenciones.joblib")
 def clasificar_intencion(frase):
     """Clasificar independientemente de la especie y de las respuestas disponibles."""
     frase = limpiar_texto(frase)
-    vocabulario = getattr(modelo, "vocabulario_palabras_", modelo.named_steps["tfidfvectorizer"].vocabulary_)
+    vocabulario = getattr(modelo, "vocabulario_palabras_", None)
+    if vocabulario is None:  # Modelos anteriores al vocabulario explícito.
+        vocabulario = modelo.named_steps["tfidfvectorizer"].vocabulary_
     if not any(palabra in vocabulario for palabra in frase.split()):
         return None
     return str(modelo.predict([frase])[0])
