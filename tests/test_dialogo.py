@@ -1,6 +1,6 @@
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 from pathlib import Path
 import pandas as pd
 
@@ -41,8 +41,50 @@ class TestDialogo(unittest.TestCase):
         self.assertEqual(debug["texto_clasificado"], "que comian")
         self.assertEqual(debug["intencion"], "consultar_alimentacion")
         self.assertEqual(debug["especies_detectadas"], ["Tyrannosaurus rex", "Velociraptor"])
-        generar.assert_called_once_with("que comian los dinosaurios t-rex y velociraptor",
-                                       "consultar_alimentacion", ["Tyrannosaurus rex", "Velociraptor"])
+        self.assertEqual(generar.call_args_list, [
+            call("¿Qué comía Tyrannosaurus rex?", "consultar_alimentacion", ["Tyrannosaurus rex"]),
+            call("¿Qué comía Velociraptor?", "consultar_alimentacion", ["Velociraptor"]),
+        ])
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Detalle del libro", []))
+    def test_tres_temas_y_seguimiento(self, generar):
+        pregunta = "¿Qué comía el Brachiosaurus, dónde vivía el Triceratops y cómo caminaba el Velociraptor?"
+        respuesta, estado, debug = procesar_mensaje(pregunta)
+        self.assertEqual([(c["especies"], c["intencion"]) for c in debug["consultas"]], [
+            (["Brachiosaurus"], "consultar_alimentacion"),
+            (["Triceratops"], "consultar_habitat"),
+            (["Velociraptor"], "consultar_locomocion"),
+        ])
+        self.assertIsNone(debug["intencion"])
+        self.assertEqual(respuesta.splitlines()[::2], [
+            "Brachiosaurus: Detalle del libro", "Triceratops: Detalle del libro",
+            "Velociraptor: Detalle del libro",
+        ])
+        _, _, seguimiento = procesar_mensaje("¿Y dónde vivían?", estado)
+        self.assertEqual(seguimiento["especies_contexto"], estado["especies"])
+        self.assertEqual(seguimiento["intencion"], "consultar_habitat")
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", []))
+    def test_dos_especies_comparten_un_tema_y_otra_cambia(self, generar):
+        _, _, debug = procesar_mensaje("¿Qué comían el T-rex y el Triceratops y dónde vivía el Diplodocus?")
+        self.assertEqual([c["intencion"] for c in debug["consultas"]],
+                         ["consultar_alimentacion", "consultar_alimentacion", "consultar_habitat"])
+        self.assertEqual([c["especies"] for c in debug["consultas"]],
+                         [["Tyrannosaurus rex"], ["Triceratops"], ["Diplodocus"]])
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", []))
+    def test_preguntas_con_sujeto_al_principio(self, generar):
+        _, _, debug = procesar_mensaje("El T. rex, ¿qué comía? Y el Triceratops, ¿dónde vivía?")
+        self.assertEqual([c["intencion"] for c in debug["consultas"]],
+                         ["consultar_alimentacion", "consultar_habitat"])
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", []))
+    def test_comparacion_conserva_la_relacion(self, generar):
+        pregunta = "¿Podrían haberse encontrado un T. rex y un Stegosaurus? Compara las épocas en que vivieron."
+        _, _, debug = procesar_mensaje(pregunta)
+        self.assertEqual(len(debug["consultas"]), 1)
+        self.assertEqual(debug["consultas"][0]["pregunta"], pregunta)
+        self.assertEqual(debug["consultas"][0]["especies"], ["Tyrannosaurus rex", "Stegosaurus"])
 
     def test_detector(self):
         self.assertEqual(extraer_multiples_dinosaurios("¿Qué comía el T-rex?"), ("¿Qué comía?", ["Tyrannosaurus rex"]))

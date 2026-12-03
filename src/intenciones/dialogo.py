@@ -1,3 +1,5 @@
+import re
+
 from .generacion import responder_consulta
 from .pruebaDeteccionDino import ALIAS, extraer_multiples_dinosaurios
 from .deteccion_intencion import clasificar_intencion, modelo
@@ -8,8 +10,67 @@ def contexto_inicial():
     return {"especies": [], "intencion_pendiente": None, "pregunta_pendiente": None}
 
 
+# Una conjunción entre nombres pertenece a la lista de especies. Solo abre una
+# segunda pregunta si la sigue un interrogativo.
+_INICIO_PREGUNTA = (
+    r"(?:(?:en|de|con|por|a)\s+)?(?:qu[eé]|d[oó]nde|c[oó]mo|cu[aá]ndo|"
+    r"cu[aá]nt[oa]s?|qui[eé]n(?:es)?|cu[aá]l(?:es)?)\b"
+)
+_SEPARADOR = re.compile(
+    r"(?:[?;]\s*(?:y\s+)?(?=\S)|(?:\s*,\s*(?:y\s+)?|\s+y\s+)(?=¿?\s*" + _INICIO_PREGUNTA + "))",
+    re.IGNORECASE,
+)
+
+# Singularizar solo preguntas compartidas inequívocas conserva las relaciones
+# y los matices de preguntas como «¿cuál de los dos era más grande?».
+_PREGUNTAS_COMPARTIDAS = {
+    "que comian": "Qué comía",
+    "que comia": "Qué comía",
+    "de que se alimentaban": "De qué se alimentaba",
+    "donde vivian": "Dónde vivía",
+    "donde vivia": "Dónde vivía",
+    "como caminaban": "Cómo caminaba",
+    "como se desplazaban": "Cómo se desplazaba",
+    "cuanto median": "Cuánto medía",
+    "cuanto pesaban": "Cuánto pesaba",
+    "en que epoca vivieron": "En qué época vivió",
+}
+
+
+def _consultas_del_turno(pregunta, intencion, especies):
+    if len(especies) <= 1:
+        return [(pregunta, intencion, especies)]
+    inicio = 0
+    grupos = []
+    for separador in _SEPARADOR.finditer(pregunta):
+        parte = pregunta[inicio:separador.start()].strip()
+        sin_nombres, nombres = extraer_multiples_dinosaurios(parte)
+        if nombres and limpiar_texto(sin_nombres):
+            grupos.append((parte, clasificar_intencion(sin_nombres), nombres))
+            inicio = separador.end()
+    if grupos:
+        ultima = pregunta[inicio:].strip()
+        sin_nombres, nombres = extraer_multiples_dinosaurios(ultima)
+        if nombres and limpiar_texto(sin_nombres):
+            grupos.append((ultima, clasificar_intencion(sin_nombres), nombres))
+        else:
+            # Una segunda oración sin sujeto explícito puede completar una
+            # comparación; conservarla junto con la pregunta original.
+            grupos = []
+    consultas = []
+    for texto, tema, nombres in grupos or [(pregunta, intencion, especies)]:
+        if len(nombres) > 1:
+            sin_nombres, _ = extraer_multiples_dinosaurios(texto)
+            singular = _PREGUNTAS_COMPARTIDAS.get(limpiar_texto(sin_nombres))
+            if singular:
+                consultas.extend((f"¿{singular} {nombre}?", tema, [nombre]) for nombre in nombres)
+                continue
+        consultas.append((texto, tema, nombres))
+    return consultas
+
+
 def procesar_mensaje(pregunta, contexto=None):
-    """Clasifica el texto limpio y conserva la pregunta original para el generador."""
+    """Asocia cada consulta con su intención y sus especies antes de generar."""
     contexto = contexto or contexto_inicial()
     frase_original, detectadas = extraer_multiples_dinosaurios(pregunta)
     frase = limpiar_texto(frase_original)
@@ -23,7 +84,8 @@ def procesar_mensaje(pregunta, contexto=None):
     nuevo_contexto = contexto_inicial()
     nuevo_contexto["especies"] = especies
     generacion = []
-    if intencion is None:
+    consultas = _consultas_del_turno(consulta, intencion, especies)
+    if len(consultas) == 1 and intencion is None:
         if especies:
             temas = [i.removeprefix("consultar_").replace("_", " ") for i in modelo.classes_]
             respuesta = f"¿Qué te gustaría saber sobre {', '.join(especies)}?\n" + "\n".join(
@@ -35,12 +97,26 @@ def procesar_mensaje(pregunta, contexto=None):
         nuevo_contexto.update(intencion_pendiente=intencion, pregunta_pendiente=consulta)
         respuesta = "¿Sobre qué dinosaurio quieres saber?\n" + "\n".join(f"- {d}" for d in ALIAS)
     else:
-        respuesta, generacion = responder_consulta(consulta, intencion, especies)
+        respuestas = []
+        for texto, tema, nombres in consultas:
+            if tema is None:
+                respuestas.append(f"¿Qué te gustaría saber sobre {', '.join(nombres)}?")
+                continue
+            resultado, detalle = responder_consulta(texto, tema, nombres)
+            if len(consultas) > 1 and len(nombres) == 1:
+                resultado = f"{nombres[0]}: {resultado}"
+            respuestas.append(resultado)
+            generacion.extend(detalle)
+        respuesta = "\n\n".join(respuestas)
 
     diagnostico = {
         "texto_sin_especies": frase_original,
         "texto_clasificado": frase,
-        "intencion": intencion,
+        "intencion": consultas[0][1] if len({tema for _, tema, _ in consultas}) == 1 else None,
+        "consultas": [
+            {"pregunta": texto, "intencion": tema, "especies": nombres}
+            for texto, tema, nombres in consultas
+        ],
         "especies_detectadas": detectadas,
         "especies_contexto": especies,
         "generacion": generacion,
