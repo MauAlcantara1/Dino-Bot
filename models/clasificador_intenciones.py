@@ -34,12 +34,17 @@ def entrenar_clasificador(ruta_excel):
         stratify=y,
     )
 
-    modelo = make_pipeline(TfidfVectorizer(strip_accents="unicode"), LinearSVC(random_state=0))
+    modelo = make_pipeline(
+        TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), strip_accents="unicode"),
+        LinearSVC(class_weight="balanced", random_state=0),
+    )
     modelo.fit(X_train, y_train)
     exactitud = modelo.score(X_test, y_test)
     print(f"Accuracy de validacion: {exactitud:.2%}")
     modelo.fit(X, y)
-    joblib.dump(modelo, RUTA_MODELO)
+    # La interfaz descarta consultas sin palabras conocidas antes de predecir.
+    modelo.vocabulario_palabras_ = frozenset(TfidfVectorizer().fit(X).vocabulary_)
+    joblib.dump(modelo, RUTA_MODELO, compress=3)
     return modelo
 
 if __name__ == "__main__":
