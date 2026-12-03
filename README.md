@@ -12,6 +12,8 @@ Estos son los objetivos del proyecto; todavía no están implementados por compl
 
 DinoBot detecta las especies y clasifica la intención con el modelo TF-IDF + LinearSVC guardado en `models/clasificador_intenciones.joblib`. Si falta la especie, conserva la pregunta hasta que el visitante la indique. En los mensajes siguientes puede reutilizar la especie de la conversación.
 
+Si la puntuación más alta de LinearSVC es inferior a 0 o la diferencia con el segundo tema es inferior a 0,35, DinoBot pide reformular y conserva la especie. El panel de diagnóstico muestra la intención candidata, la puntuación y el margen. Ambos cortes se ajustan en `src/intenciones/deteccion_intencion.py`. Son valores de decisión del clasificador actual. Si se reentrena, conviene volver a medir cuántas preguntas acepta y cuántas clasifica correctamente.
+
 Con la especie y la intención resueltas, el generador busca fragmentos en el capítulo correspondiente del libro. Usa la pregunta original, el recuperador TF-IDF de caracteres y los límites guardados en la exportación de Colab. El paquete v9 recupera hasta tres fragmentos y conserva los que caben completos en 512 tokens. El mT5 ajustado genera la respuesta con un máximo de 128 tokens. El panel de diagnóstico muestra los códigos de los fragmentos que entraron al modelo. Si se mencionan varias especies, el chat consulta cada libro por separado.
 
 ## Instalación y ejecución de la interfaz
