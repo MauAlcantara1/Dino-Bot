@@ -19,6 +19,11 @@ class TestDialogo(unittest.TestCase):
             self.assertEqual(clasificar_intencion(pregunta), "consultar_ubicacion_actual")
         self.assertIsNone(clasificar_intencion("xilofon xilografia"))
 
+    def test_preguntas_con_el_margen_reducido(self):
+        self.assertEqual(clasificar_intencion("¿La forma de las patas afectaba su aceleración?"),
+                         "consultar_locomocion")
+        self.assertEqual(clasificar_intencion("¿Cuántas horas dormía?"), "consultar_habitos")
+
     def test_dataset(self):
         datos = pd.read_excel(ROOT / "data" / "prueba.xlsx", sheet_name="Ejemplos")
         for fila in datos.itertuples():
@@ -29,7 +34,7 @@ class TestDialogo(unittest.TestCase):
 
     @patch("intenciones.dialogo.responder_consulta")
     def test_rechazo_sin_contexto(self, generar):
-        for texto in ("xyzqwert", "¿Qué hora es?", "¿Cuánto cuesta una pizza?", "¿Dónde está mi teléfono?", "¿Cómo?"):
+        for texto in ("xyzqwert", "¿Qué hora es?", "¿Qué día es hoy?", "¿Cuánto cuesta una pizza?", "¿Dónde está mi teléfono?", "¿Cómo?"):
             with self.subTest(texto=texto):
                 respuesta, estado, diag = procesar_mensaje(texto)
                 self.assertIn("no entendí tu pregunta", respuesta)
