@@ -86,6 +86,24 @@ class TestDialogo(unittest.TestCase):
         self.assertEqual(debug["consultas"][0]["pregunta"], pregunta)
         self.assertEqual(debug["consultas"][0]["especies"], ["Tyrannosaurus rex", "Stegosaurus"])
 
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", [{"evidencia": ["fuente"]}]))
+    def test_referentes_ambiguos_y_cambio_de_tema(self, generar):
+        _, contexto, _ = procesar_mensaje("¿Tenía cuernos y volante el Triceratops?")
+        texto, contexto, _ = procesar_mensaje("¿Para qué los usaba?", contexto)
+        self.assertIn("qué parte", texto)
+        _, contexto, diag = procesar_mensaje("sus cuernos", contexto)
+        self.assertEqual(diag["consultas"][0]["pregunta"], "¿Para qué usaba sus cuernos?")
+        _, contexto, _ = procesar_mensaje("gracias", contexto)
+        _, contexto, diag = procesar_mensaje("¿Atacaba con ellos?", contexto)
+        self.assertEqual(diag["consultas"][0]["pregunta"], "¿Atacaba con sus cuernos?")
+        _, contexto, _ = procesar_mensaje("¿Cuánto pesaba?", contexto)
+        texto, _, _ = procesar_mensaje("¿Atacaba con ellos?", contexto)
+        self.assertIn("qué parte", texto)
+        texto, contexto, _ = procesar_mensaje("¿Para qué lo usaba?", contexto_inicial())
+        self.assertIn("qué dinosaurio", texto)
+        _, _, diag = procesar_mensaje("los cuernos del Triceratops", contexto)
+        self.assertEqual(diag["consultas"][0]["pregunta"], "¿Para qué usaba sus cuernos?")
+
     def test_detector(self):
         self.assertEqual(extraer_multiples_dinosaurios("¿Qué comía el T-rex?"), ("¿Qué comía?", ["Tyrannosaurus rex"]))
         self.assertEqual(extraer_multiples_dinosaurios("¿Qué comía?"), ("¿Qué comía?", []))
