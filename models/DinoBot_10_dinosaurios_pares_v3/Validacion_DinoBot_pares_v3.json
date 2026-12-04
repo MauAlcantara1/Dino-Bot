@@ -1,0 +1,2183 @@
+{
+  "total": 1400,
+  "dinosaurios": 10,
+  "split": {
+    "train": 1000,
+    "validation": 200,
+    "test": 200
+  },
+  "por_intencion": {
+    "consultar_alimentacion": 140,
+    "consultar_tamano": 140,
+    "consultar_habitat": 140,
+    "consultar_ubicacion_actual": 140,
+    "consultar_habitos": 140,
+    "consultar_epoca": 140,
+    "consultar_anatomia": 140,
+    "consultar_locomocion": 140,
+    "consultar_crecimiento": 140,
+    "consultar_descubrimiento": 140
+  },
+  "dificultad": {
+    "basica": 498,
+    "intermedia": 854,
+    "avanzada": 48
+  },
+  "tipo_pregunta": {
+    "general": 319,
+    "cientifica": 468,
+    "explicativa": 236,
+    "incertidumbre": 198,
+    "correccion": 179
+  },
+  "grupos_semanticos": 568,
+  "fragmentos_documentales_utilizados": 557,
+  "comprobaciones": {
+    "json_valido": true,
+    "utf8": true,
+    "esquema_exacto": true,
+    "id_unicos": true,
+    "preguntas_unicas_normalizadas": true,
+    "conteos_por_intencion_y_split": true,
+    "tipos_train_3_3_2_1_1": true,
+    "grupos_sin_cruce_de_particiones": true,
+    "evidencia_existente_y_del_capitulo_correcto": true,
+    "evidencia_entre_1_y_3_fragmentos": true,
+    "cobertura_de_todos_los_fragmentos": true,
+    "ningun_fragmento_dentro_de_un_libro_cruza_particiones": true
+  },
+  "extension_respuestas_palabras": {
+    "minimo": 2,
+    "maximo": 31
+  },
+  "sustentacion_semantica": "Revisión de las respuestas frente a los fragmentos citados durante redacción y edición. La validación automática de códigos no demuestra por sí sola la corrección científica.",
+  "tokenizador_mt5": "No ejecutado: no están disponibles el paquete ni los archivos del tokenizador; el límite de 128 tokens no está verificado.",
+  "diagnostico_reservado": "No se adjuntó un conjunto de diagnóstico independiente; no se pudo contrastar contra uno.",
+  "fuentes": "Únicamente los capítulos de los diez Word adjuntos. Sin comprobación externa de sus afirmaciones o referencias.",
+  "archivos": [
+    {
+      "archivo": "DinoBot_Allosaurus_pares_v3.jsonl",
+      "dinosaurio": "Allosaurus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 47,
+        "intermedia": 86,
+        "avanzada": 7
+      },
+      "tipo_pregunta": {
+        "general": 31,
+        "cientifica": 50,
+        "explicativa": 23,
+        "incertidumbre": 20,
+        "correccion": 16
+      },
+      "grupos_semanticos": 59,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "b17cc6d5705839baaab5c32a8b2d8e18c7e5d957c4e6c7cf0f029e3ac2a4f703",
+      "bytes": 59032
+    },
+    {
+      "archivo": "DinoBot_Ankylosaurus_pares_v3.jsonl",
+      "dinosaurio": "Ankylosaurus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 50,
+        "intermedia": 88,
+        "avanzada": 2
+      },
+      "tipo_pregunta": {
+        "general": 31,
+        "cientifica": 48,
+        "explicativa": 23,
+        "incertidumbre": 19,
+        "correccion": 19
+      },
+      "grupos_semanticos": 55,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "ANAT-08",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07",
+          "ANAT-08"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05"
+        ]
+      },
+      "sha256": "fb7ff5cb68825d7afbda63eb25b25d3f94d9e81195b17ee0dfa8ce77a1a83b43",
+      "bytes": 59452
+    },
+    {
+      "archivo": "DinoBot_Brachiosaurus_pares_v3.jsonl",
+      "dinosaurio": "Brachiosaurus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 47,
+        "intermedia": 89,
+        "avanzada": 4
+      },
+      "tipo_pregunta": {
+        "general": 32,
+        "cientifica": 44,
+        "explicativa": 25,
+        "incertidumbre": 24,
+        "correccion": 15
+      },
+      "grupos_semanticos": 56,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "CREC-06",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05",
+          "CREC-06"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "ffdd8dc48f8deeed26a6343cfed55436e716a05f04c16602f0a4d8d6ced5f12d",
+      "bytes": 61129
+    },
+    {
+      "archivo": "DinoBot_Diplodocus_pares_v3.jsonl",
+      "dinosaurio": "Diplodocus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 52,
+        "intermedia": 80,
+        "avanzada": 8
+      },
+      "tipo_pregunta": {
+        "general": 33,
+        "cientifica": 45,
+        "explicativa": 22,
+        "incertidumbre": 21,
+        "correccion": 19
+      },
+      "grupos_semanticos": 53,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "ac4c3c359920b14e20e41403257af95974aab28e34d62349bfc55bf8cfa0ad29",
+      "bytes": 59961
+    },
+    {
+      "archivo": "DinoBot_Parasaurolophus_pares_v3.jsonl",
+      "dinosaurio": "Parasaurolophus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 51,
+        "intermedia": 87,
+        "avanzada": 2
+      },
+      "tipo_pregunta": {
+        "general": 33,
+        "cientifica": 46,
+        "explicativa": 23,
+        "incertidumbre": 20,
+        "correccion": 18
+      },
+      "grupos_semanticos": 53,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05"
+        ]
+      },
+      "sha256": "58f7c89c9dbf933c06222b1234f358f7326cbfaec16c9423c2c4dc5410db0e54",
+      "bytes": 59926
+    },
+    {
+      "archivo": "DinoBot_Spinosaurus_pares_v3.jsonl",
+      "dinosaurio": "Spinosaurus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 52,
+        "intermedia": 84,
+        "avanzada": 4
+      },
+      "tipo_pregunta": {
+        "general": 31,
+        "cientifica": 47,
+        "explicativa": 22,
+        "incertidumbre": 19,
+        "correccion": 21
+      },
+      "grupos_semanticos": 59,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "ANAT-08",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "CREC-06",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "LOC-06",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07",
+          "ANAT-08"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05",
+          "LOC-06"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05",
+          "CREC-06"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "1eafa0d04c5faf3537469957bbc517af7c095d7d2f3fd5eb45ec4942a5298494",
+      "bytes": 60507
+    },
+    {
+      "archivo": "DinoBot_Stegosaurus_pares_v3.jsonl",
+      "dinosaurio": "Stegosaurus",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 48,
+        "intermedia": 85,
+        "avanzada": 7
+      },
+      "tipo_pregunta": {
+        "general": 31,
+        "cientifica": 47,
+        "explicativa": 25,
+        "incertidumbre": 20,
+        "correccion": 17
+      },
+      "grupos_semanticos": 58,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "ANAT-08",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "CREC-06",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "HABT-06",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05",
+          "HABT-06"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07",
+          "ANAT-08"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05",
+          "CREC-06"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "83aeb6a537fc23cf35998ae77ac0cec84c296f3f44ebd803923d29b4c37073eb",
+      "bytes": 59618
+    },
+    {
+      "archivo": "DinoBot_Triceratops_pares_v3.jsonl",
+      "dinosaurio": "Triceratops",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 51,
+        "intermedia": 83,
+        "avanzada": 6
+      },
+      "tipo_pregunta": {
+        "general": 32,
+        "cientifica": 46,
+        "explicativa": 25,
+        "incertidumbre": 18,
+        "correccion": 19
+      },
+      "grupos_semanticos": 58,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "CREC-06",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "HABT-06",
+        "HABT-07",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06",
+        "UBIC-07"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06",
+          "UBIC-07"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05",
+          "HABT-06",
+          "HABT-07"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05",
+          "CREC-06"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05"
+        ]
+      },
+      "sha256": "2733b9c838a8b91530e42459d28b34c2a1d6755835fe077c7ae04c4025f8ea0f",
+      "bytes": 59872
+    },
+    {
+      "archivo": "DinoBot_Tyrannosaurus_rex_pares_v3.jsonl",
+      "dinosaurio": "Tyrannosaurus rex",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 51,
+        "intermedia": 84,
+        "avanzada": 5
+      },
+      "tipo_pregunta": {
+        "general": 32,
+        "cientifica": 48,
+        "explicativa": 25,
+        "incertidumbre": 16,
+        "correccion": 19
+      },
+      "grupos_semanticos": 62,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ALIM-07",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "ANAT-08",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "CREC-06",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "DESC-06",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "EPO-05",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06",
+          "ALIM-07"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04",
+          "EPO-05"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07",
+          "ANAT-08"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05",
+          "CREC-06"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05",
+          "DESC-06"
+        ]
+      },
+      "sha256": "963fd180b6b934d70388a0d22fd28a7a2696085ecd2bc0fbd040efc14f0db6d1",
+      "bytes": 60972
+    },
+    {
+      "archivo": "DinoBot_Velociraptor_pares_v3.jsonl",
+      "dinosaurio": "Velociraptor",
+      "total": 140,
+      "split": {
+        "train": 100,
+        "validation": 20,
+        "test": 20
+      },
+      "por_intencion": {
+        "consultar_alimentacion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_anatomia": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_crecimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_descubrimiento": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_epoca": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitat": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_habitos": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_locomocion": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_tamano": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        },
+        "consultar_ubicacion_actual": {
+          "train": 10,
+          "validation": 2,
+          "test": 2
+        }
+      },
+      "dificultad": {
+        "basica": 49,
+        "intermedia": 88,
+        "avanzada": 3
+      },
+      "tipo_pregunta": {
+        "general": 33,
+        "cientifica": 47,
+        "explicativa": 23,
+        "incertidumbre": 21,
+        "correccion": 16
+      },
+      "grupos_semanticos": 55,
+      "fragmentos_utilizados": [
+        "ALIM-01",
+        "ALIM-02",
+        "ALIM-03",
+        "ALIM-04",
+        "ALIM-05",
+        "ALIM-06",
+        "ANAT-01",
+        "ANAT-02",
+        "ANAT-03",
+        "ANAT-04",
+        "ANAT-05",
+        "ANAT-06",
+        "ANAT-07",
+        "CREC-01",
+        "CREC-02",
+        "CREC-03",
+        "CREC-04",
+        "CREC-05",
+        "DESC-01",
+        "DESC-02",
+        "DESC-03",
+        "DESC-04",
+        "DESC-05",
+        "EPO-01",
+        "EPO-02",
+        "EPO-03",
+        "EPO-04",
+        "HAB-01",
+        "HAB-02",
+        "HAB-03",
+        "HAB-04",
+        "HAB-05",
+        "HABT-01",
+        "HABT-02",
+        "HABT-03",
+        "HABT-04",
+        "HABT-05",
+        "HABT-06",
+        "LOC-01",
+        "LOC-02",
+        "LOC-03",
+        "LOC-04",
+        "LOC-05",
+        "TAM-01",
+        "TAM-02",
+        "TAM-03",
+        "TAM-04",
+        "TAM-05",
+        "UBIC-01",
+        "UBIC-02",
+        "UBIC-03",
+        "UBIC-04",
+        "UBIC-05",
+        "UBIC-06"
+      ],
+      "fragmentos_por_intencion": {
+        "consultar_alimentacion": [
+          "ALIM-01",
+          "ALIM-02",
+          "ALIM-03",
+          "ALIM-04",
+          "ALIM-05",
+          "ALIM-06"
+        ],
+        "consultar_tamano": [
+          "TAM-01",
+          "TAM-02",
+          "TAM-03",
+          "TAM-04",
+          "TAM-05"
+        ],
+        "consultar_habitat": [
+          "HAB-01",
+          "HAB-02",
+          "HAB-03",
+          "HAB-04",
+          "HAB-05"
+        ],
+        "consultar_ubicacion_actual": [
+          "UBIC-01",
+          "UBIC-02",
+          "UBIC-03",
+          "UBIC-04",
+          "UBIC-05",
+          "UBIC-06"
+        ],
+        "consultar_habitos": [
+          "HABT-01",
+          "HABT-02",
+          "HABT-03",
+          "HABT-04",
+          "HABT-05",
+          "HABT-06"
+        ],
+        "consultar_epoca": [
+          "EPO-01",
+          "EPO-02",
+          "EPO-03",
+          "EPO-04"
+        ],
+        "consultar_anatomia": [
+          "ANAT-01",
+          "ANAT-02",
+          "ANAT-03",
+          "ANAT-04",
+          "ANAT-05",
+          "ANAT-06",
+          "ANAT-07"
+        ],
+        "consultar_locomocion": [
+          "LOC-01",
+          "LOC-02",
+          "LOC-03",
+          "LOC-04",
+          "LOC-05"
+        ],
+        "consultar_crecimiento": [
+          "CREC-01",
+          "CREC-02",
+          "CREC-03",
+          "CREC-04",
+          "CREC-05"
+        ],
+        "consultar_descubrimiento": [
+          "DESC-01",
+          "DESC-02",
+          "DESC-03",
+          "DESC-04",
+          "DESC-05"
+        ]
+      },
+      "sha256": "352722259482ea143de55f9f98bb60ea96a0a35902c9fad81d568f5bc820983b",
+      "bytes": 60054
+    }
+  ]
+}
