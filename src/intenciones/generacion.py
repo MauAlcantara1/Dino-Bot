@@ -10,6 +10,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from .preprocesamiento import limpiar_texto
+from .seguimiento import aspecto_del_rasgo, rasgos
 from .pruebaDeteccionDino import extraer_multiples_dinosaurios
 
 PAQUETE_PREDETERMINADO = Path(__file__).resolve().parents[2] / "models" / "paquete_ajustado"
@@ -118,6 +119,33 @@ def _oraciones_del_fragmento(fragmento):
     return re.split(r"(?<!\b[A-Z]\.)(?<=[.!?])\s+", texto)[1:]
 
 
+def _explicar_rasgo(aspecto, fragmentos):
+    tipo, rasgo = aspecto
+    for fragmento in fragmentos:
+        oraciones = _oraciones_del_fragmento(fragmento)
+        titulo = fragmento["texto"].partition(".")[0]
+        for i, oracion in enumerate(oraciones):
+            frase = limpiar_texto(oracion)
+            if tipo == "uso":
+                if rasgo not in rasgos(titulo) or not re.search(
+                    r"\b(?:funcion|servian?|permitian?|usos|apoya hipotesis)\b", frase
+                ):
+                    continue
+            elif rasgo not in rasgos(oracion) or not re.search(
+                r"\b(?:contacto entre|enfrentamientos?|defensa|defensiv[oa]|golpear|combates?)\b", frase
+            ):
+                continue
+            # Conservar la descripción del rasgo y la interpretación del libro.
+            indices = [0, i] if i else [0]
+            if tipo == "combate" and i + 1 < len(oraciones) and re.search(
+                r"\b(?:no|hipotesis|posible)\b", limpiar_texto(oraciones[i + 1])
+            ):
+                indices.append(i + 1)
+            fuente = {k: fragmento[k] for k in ("id", "archivo", "similitud")}
+            return " ".join(oraciones[j] for j in indices), "extractiva", [fuente]
+    return None
+
+
 def _ampliar_respuesta_breve(respuesta, pregunta, intencion, fragmento):
     if len(respuesta.split()) > 7:
         return None
@@ -212,7 +240,15 @@ class Generador:
             return [{**fragmentos[i], "similitud": float(scores[i])}
                     for i in orden[:self.top_k] if scores[i] > self.umbral]
         tema = _tema_general(sin_especie, intencion, titulos)
-        vector = vectorizador.transform([tema or pregunta])
+        busqueda = tema or pregunta
+        aspecto = aspecto_del_rasgo(sin_especie)
+        if aspecto:
+            tipo, rasgo = aspecto
+            if tipo == "uso" and intencion == "consultar_anatomia":
+                busqueda = rasgo
+            elif tipo == "combate" and intencion == "consultar_habitos":
+                busqueda = f"enfrentamientos ataque combate con {rasgo}"
+        vector = vectorizador.transform([busqueda])
         if not vector.nnz:
             return []
         scores = cosine_similarity(vector, matriz).ravel()
@@ -249,6 +285,11 @@ class Generador:
         fuentes = []
         fragmentos = self.recuperar(pregunta, especie, intencion)
         sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
+        aspecto = aspecto_del_rasgo(sin_especie)
+        if aspecto and intencion in {"consultar_anatomia", "consultar_habitos"}:
+            explicacion = _explicar_rasgo(aspecto, fragmentos)
+            if explicacion:
+                return explicacion
         if intencion == "consultar_alimentacion" and consulta_canibalismo(sin_especie):
             if not fragmentos:
                 return f"El libro de {especie} no aporta evidencia suficiente para afirmar que practicara el canibalismo.", "sin_evidencia", []

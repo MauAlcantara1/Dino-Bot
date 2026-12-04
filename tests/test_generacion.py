@@ -66,6 +66,25 @@ class TestGeneracion(unittest.TestCase):
             _, _, diag = procesar_mensaje("¿Y era caníbal?", contexto)
             self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "ALIM-06")
 
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_seguimientos_sobre_cuernos_con_evidencia(self, tokenizer, modelo):
+        from intenciones.dialogo import procesar_mensaje
+        tokenizer.return_value.decode.return_value = "Tenía tres cuernos principales."
+        with patch.dict("os.environ", DINOBOT_PAQUETE=str(PAQUETE_PREDETERMINADO)):
+            _, contexto, _ = procesar_mensaje("tenia 3 cuernos?")
+            _, contexto, _ = procesar_mensaje("Triceratops", contexto)
+            texto, contexto, diag = procesar_mensaje("para que lo usaban", contexto)
+            self.assertIn("tres cuernos principales", texto)
+            self.assertIn("defensa es plausible", texto)
+            self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "ANAT-02")
+            texto, contexto, diag = procesar_mensaje("atacaba con ellos?", contexto)
+            self.assertEqual(diag["consultas"][0]["pregunta"], "¿Atacaba con sus cuernos?")
+            self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "HABT-02")
+            self.assertIn("hipótesis de contacto entre cuernos", texto)
+            self.assertIn("no una observación directa", texto)
+            self.assertEqual(len(contexto["historial_preguntas"]), 4)
+
     def test_dieta_general_respeta_los_matices(self):
         from intenciones.generacion import _tema_general
         for pregunta in ("¿Qué comía cuando era joven?", "Cuéntame de su dieta de peces",
