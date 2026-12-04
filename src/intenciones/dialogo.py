@@ -69,158 +69,62 @@ def _consultas_del_turno(pregunta, intencion, especies):
         consultas.append((texto, tema, nombres))
     return consultas
 
-def respuesta_sin_libro(especie):
-    return (
-        f"Actualmente no dispongo de información sobre {especie}. "
-        "Puedes preguntarme sobre alguno de los dinosaurios disponibles."
-    )
+
 def procesar_mensaje(pregunta, contexto=None):
-    """Asocia cada consulta con su intención y especies antes de generar."""
-
+    """Asocia cada consulta con su intención y sus especies antes de generar."""
     contexto = contexto or contexto_inicial()
-
     frase_original, detectadas = extraer_multiples_dinosaurios(pregunta)
     frase = limpiar_texto(frase_original)
-
-    # Recuperar contexto únicamente si no se menciona otro dinosaurio.
     especies = detectadas or list(contexto["especies"])
-
-    # Identificar disponibilidad de conocimiento.
-    disponibles = [
-        especie for especie in especies
-        if especie in ALIAS
-    ]
-
-    no_disponibles = [
-        especie for especie in especies
-        if especie not in ALIAS
-    ]
-
-    intencion = (
-        "consultar_tamano"
-        if medida_general(frase)
-        else clasificar_intencion(frase)
-    )
-
+    intencion = "consultar_tamano" if medida_general(frase) else clasificar_intencion(frase)
     consulta = pregunta.strip()
-
     if intencion is None and detectadas and not frase:
         intencion = contexto.get("intencion_pendiente")
         consulta = contexto.get("pregunta_pendiente") or consulta
-
         if intencion is None and contexto.get("ultima_consulta"):
             intencion, consulta = contexto["ultima_consulta"]
 
     nuevo_contexto = contexto_inicial()
-
-    # Guardar también los dinosaurios sin libro.
     nuevo_contexto["especies"] = especies
-
     generacion = []
+    historial = contexto.get("historial_preguntas", [])
+    tipo, rasgo = resolver_seguimiento(frase_original, especies, contexto)
+    if rasgo:
+        consulta = pregunta_con_rasgo(tipo, rasgo)
+        intencion = "consultar_anatomia" if tipo == "uso" else "consultar_habitos"
     consultas = _consultas_del_turno(consulta, intencion, especies)
-    if len(consultas) == 1 and intencion is None:
+    if tipo and not rasgo:
+        nuevo_contexto["seguimiento_pendiente"] = tipo
+        respuesta = ("¿A qué parte del cuerpo te refieres?" if len(especies) == 1
+                     else "¿De qué dinosaurio y de qué parte del cuerpo hablas?")
+        consultas = [(pregunta, None, especies)]
+    elif len(consultas) == 1 and intencion is None:
         if especies:
             temas = [i.removeprefix("consultar_").replace("_", " ") for i in modelo.classes_]
             respuesta = f"¿Qué te gustaría saber sobre {', '.join(especies)}?\n" + "\n".join(
                 f"- {tema}" for tema in temas
             )
-
-        respuesta = (
-            "\n\n".join(respuestas)
-            if respuestas
-            else "¿Qué te gustaría saber sobre los dinosaurios?"
-        )
-
-    # Caso 2: Existe intención, pero no dinosaurio.
+        else:
+            respuesta = "¿Qué te gustaría saber sobre los dinosaurios?"
     elif not especies:
-
-        nuevo_contexto.update(
-            intencion_pendiente=intencion,
-            pregunta_pendiente=consulta
-        )
-
-        respuesta = (
-            "¿Sobre qué dinosaurio quieres saber?\n"
-            + "\n".join(f"- {d}" for d in ALIAS)
-        )
-
-    # Caso 3: Procesar las consultas.
+        nuevo_contexto.update(intencion_pendiente=intencion, pregunta_pendiente=consulta)
+        respuesta = "¿Sobre qué dinosaurio quieres saber?\n" + "\n".join(f"- {d}" for d in ALIAS)
     else:
-
         respuestas = []
-
         for texto, tema, nombres in consultas:
-
-            especies_validas = [
-                nombre for nombre in nombres
-                if nombre in ALIAS
-            ]
-
-            especies_sin_libro = [
-                nombre for nombre in nombres
-                if nombre not in ALIAS
-            ]
-
-            # Informar sobre dinosaurios sin conocimiento.
-            for especie in especies_sin_libro:
-
-                respuestas.append(
-                    respuesta_sin_libro(especie)
-                )
-
-                generacion.append({
-                    "especie": especie,
-                    "estado": "especie_no_disponible",
-                    "evidencia": []
-                })
-
-            # Procesar únicamente dinosaurios disponibles.
-            if especies_validas:
-
-                if tema is None:
-
-                    respuestas.append(
-                        f"¿Qué te gustaría saber sobre "
-                        f"{', '.join(especies_validas)}?"
-                    )
-
-                elif especies_sin_libro:
-
-                    # Evitar comparaciones sin evidencia suficiente.
-                    respuestas.append(
-                        "No puedo resolver la consulta conjunta "
-                        "porque no dispongo de información sobre "
-                        "todos los dinosaurios mencionados. "
-                        f"Puedes preguntarme por separado sobre "
-                        f"{', '.join(especies_validas)}."
-                    )
-
-                else:
-
-                    resultado, detalle = responder_consulta(
-                        texto,
-                        tema,
-                        especies_validas
-                    )
-
-                    if len(consultas) > 1 and len(especies_validas) == 1:
-                        resultado = (
-                            f"{especies_validas[0]}: {resultado}"
-                        )
-
-                    respuestas.append(resultado)
-                    generacion.extend(detalle)
-
-            # Conservar la última consulta incluso si no hay libro.
-            if len(consultas) == 1 and len(nombres) == 1 and tema:
-
+            if tema is None:
+                respuestas.append(f"¿Qué te gustaría saber sobre {', '.join(nombres)}?")
+                continue
+            resultado, detalle = responder_consulta(texto, tema, nombres)
+            if len(consultas) > 1 and len(nombres) == 1:
+                resultado = f"{nombres[0]}: {resultado}"
+            respuestas.append(resultado)
+            generacion.extend(detalle)
+            if len(consultas) == 1 and len(nombres) == 1:
+                # Guardar la pregunta además del tema: peso y longitud
+                # comparten intención. Quitar la especie que se reemplazará.
                 reutilizable, _ = extraer_multiples_dinosaurios(texto)
-
-                nuevo_contexto["ultima_consulta"] = (
-                    tema,
-                    reutilizable
-                )
-
+                nuevo_contexto["ultima_consulta"] = (tema, reutilizable)
         respuesta = "\n\n".join(respuestas)
 
     # El historial pertenece a este chat. Una pregunta autónoma abre un tema
@@ -239,30 +143,13 @@ def procesar_mensaje(pregunta, contexto=None):
     diagnostico = {
         "texto_sin_especies": frase_original,
         "texto_clasificado": frase,
-
-        "intencion": (
-            consultas[0][1]
-            if len({tema for _, tema, _ in consultas}) == 1
-            else None
-        ),
-
+        "intencion": consultas[0][1] if len({tema for _, tema, _ in consultas}) == 1 else None,
         "consultas": [
-            {
-                "pregunta": texto,
-                "intencion": tema,
-                "especies": nombres
-            }
+            {"pregunta": texto, "intencion": tema, "especies": nombres}
             for texto, tema, nombres in consultas
         ],
-
         "especies_detectadas": detectadas,
         "especies_contexto": especies,
-
-        # Nuevos campos del diagnóstico.
-        "especies_disponibles": disponibles,
-        "especies_no_disponibles": no_disponibles,
-
         "generacion": generacion,
     }
-
     return respuesta, nuevo_contexto, diagnostico
