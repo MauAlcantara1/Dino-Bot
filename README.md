@@ -36,7 +36,9 @@ Abre la dirección local que aparece en la terminal. La primera pregunta que req
 2. Continúa con **«¿Y dónde vivían?»**. El gestor conserva ambas especies y consulta el capítulo de hábitat de cada una.
 3. Pulsa **Limpiar conversación** y pregunta **«¿Cuánto medía?»**. El chat debe pedirte que indiques un dinosaurio.
 
-El panel de diagnóstico muestra la intención, las especies detectadas o recuperadas del contexto y los códigos de los fragmentos utilizados. Si una respuesta confunde longitud con peso, revisa qué fragmento del capítulo de tamaño recibió el generador. Las puntuaciones de similitud indican coincidencia con la consulta y no miden la veracidad científica de la respuesta.
+Desde el panel lateral **Conversaciones**, pulsa **Nuevo chat** o selecciona uno anterior para recuperar sus mensajes y su contexto. Los chats se conservan durante la sesión de la página. **Limpiar conversación** reinicia únicamente el chat seleccionado.
+
+Despliega **Diagnóstico de la respuesta** para consultar el análisis del último turno del chat activo. Vuelve a pulsarlo para ocultarlo. El panel muestra la intención, las especies detectadas o recuperadas del contexto y los códigos de los fragmentos utilizados. Si una respuesta confunde longitud con peso, revisa qué fragmento del capítulo de tamaño recibió el generador. Las puntuaciones de similitud indican coincidencia con la consulta y no miden la veracidad científica de la respuesta.
 
 ## Componentes y datos
 
