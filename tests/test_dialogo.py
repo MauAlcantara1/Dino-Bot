@@ -27,6 +27,45 @@ class TestDialogo(unittest.TestCase):
                 self.assertEqual(debug["intencion"], fila.intencion)
                 self.assertEqual(debug["especies_detectadas"], [])
 
+    @patch("intenciones.dialogo.responder_consulta")
+    def test_rechazo_sin_contexto(self, generar):
+        for texto in ("xyzqwert", "¿Qué hora es?", "¿Cuánto cuesta una pizza?", "¿Dónde está mi teléfono?", "¿Cómo?"):
+            with self.subTest(texto=texto):
+                respuesta, estado, diag = procesar_mensaje(texto)
+                self.assertIn("no entendí tu pregunta", respuesta)
+                self.assertNotIn("anterior", respuesta)
+                self.assertIsNone(diag["intencion"])
+                self.assertEqual(estado, contexto_inicial())
+        generar.assert_not_called()
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta del libro", [{"estado": "extractiva"}]))
+    def test_rechazo_conserva_respuesta_y_seguimiento(self, generar):
+        pregunta = "¿Cuánto pesaba el T-rex?"
+        _, estado, _ = procesar_mensaje(pregunta)
+        for texto in ("¿Qué hora es?", "¿Cuánto cuesta una pizza, Triceratops?"):
+            respuesta, estado, diag = procesar_mensaje(texto, estado)
+            self.assertIn(pregunta, respuesta)
+            self.assertIn("Respuesta del libro", respuesta)
+            self.assertEqual(diag["generacion"], [])
+            self.assertEqual(estado["especies"], ["Tyrannosaurus rex"])
+        generar.assert_called_once()
+        _, estado, _ = procesar_mensaje("¿Y el Triceratops?", estado)
+        generar.assert_called_with("¿Cuánto pesaba?", "consultar_tamano", ["Triceratops"])
+        respuesta, _, _ = procesar_mensaje("¿Qué hora es?", estado)
+        self.assertIn("sobre Triceratops", respuesta)
+        self.assertNotIn("T-rex", respuesta)
+
+    @patch("intenciones.dialogo.responder_consulta")
+    def test_rechazo_mientras_falta_especie(self, generar):
+        _, estado, _ = procesar_mensaje("¿Qué comía?")
+        respuesta, estado, _ = procesar_mensaje("¿Qué hora es?", estado)
+        self.assertIn("¿Qué comía?", respuesta)
+        self.assertIn("¿sobre qué dinosaurio", respuesta)
+        generar.assert_not_called()
+        generar.return_value = ("Respuesta del libro", [])
+        procesar_mensaje("Triceratops", estado)
+        generar.assert_called_once_with("¿Qué comía?", "consultar_alimentacion", ["Triceratops"])
+
     def test_limpieza(self):
         self.assertEqual(limpiar_texto("que comian los dinosaurios y"), "que comian")
         self.assertEqual(limpiar_texto("¿Dónde no vivía el dinosaurio?"), "donde no vivia")
