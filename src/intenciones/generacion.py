@@ -91,6 +91,44 @@ def _terminos_de_titulo(texto):
     return set(limpiar_texto(texto).split()) - _PALABRAS_FUNCIONALES
 
 
+def consulta_canibalismo(frase):
+    """Reconoce preguntas de dieta sin confundir otras relaciones entre congéneres."""
+    return re.fullmatch(
+        r"(?:(?:eran?|fue(?:ron)?|es|son) )?canibal(?:es)?|"
+        r"(?:(?:practica(?:ba)?n?|hubo|(?:hay|habia) (?:indicios|evidencia) de) )?canibalismo|"
+        r"(?:se )?(?:comian?|comen?|alimentaban?|alimentan?|consumian?) "
+        r"(?:(?:a|de) )?(?:otros? |individuos |otros individuos |miembros )?"
+        r"de su (?:misma |propia )?especie",
+        limpiar_texto(frase),
+    ) is not None
+
+
+def _oraciones_del_fragmento(fragmento):
+    texto = re.sub(r"\s*\[[\d, ]+\]\s*$", "", fragmento["texto"].strip())
+    # Los libros empiezan con un encabezado. Respetar «T. rex» y «P. walkeri».
+    return re.split(r"(?<!\b[A-Z]\.)(?<=[.!?])\s+", texto)[1:]
+
+
+def _ampliar_respuesta_breve(respuesta, pregunta, intencion, fragmento):
+    if len(respuesta.split()) > 7:
+        return None
+    oraciones = _oraciones_del_fragmento(fragmento)
+    if len(oraciones) < 2:
+        return None
+    titulo = fragmento["texto"].partition(".")[0]
+    sin_especies, _ = extraer_multiples_dinosaurios(pregunta)
+    consulta = _terminos_de_titulo(sin_especies)
+    coincide_titulo = bool(consulta) and consulta <= _terminos_de_titulo(titulo)
+    inicio = " ".join(oraciones[:2])
+    # Una respuesta específica solo se sustituye si el comienzo del pasaje
+    # contiene sus datos, o si la pregunta completa corresponde al encabezado.
+    datos = _terminos_de_titulo(respuesta) - {"no", "si"}
+    coincide_respuesta = bool(datos) and datos <= _terminos_de_titulo(oraciones[0])
+    if coincide_titulo or coincide_respuesta or _tema_general(pregunta, intencion, [titulo]):
+        return inicio
+    return None
+
+
 def _puntuar_rasgos(pregunta, titulos, scores):
     sin_especies, _ = extraer_multiples_dinosaurios(pregunta)
     consulta = _terminos_de_titulo(sin_especies)
@@ -152,6 +190,18 @@ class Generador:
             return []
         vectorizador, matriz, fragmentos = indice
         titulos = [f["texto"].partition(".")[0] for f in fragmentos]
+        sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
+        if intencion == "consultar_alimentacion" and consulta_canibalismo(sin_especie):
+            # El código de un tema varía entre libros. Buscarlo en el de esta especie.
+            coincidencias = [i for i, titulo in enumerate(titulos)
+                             if "canibalismo" in limpiar_texto(titulo).split()]
+            if not coincidencias:
+                return []
+            vector = vectorizador.transform(["canibalismo"])
+            scores = cosine_similarity(vector, matriz).ravel()
+            orden = sorted(coincidencias, key=lambda i: scores[i], reverse=True)
+            return [{**fragmentos[i], "similitud": float(scores[i])}
+                    for i in orden[:self.top_k] if scores[i] > self.umbral]
         tema = _tema_general(pregunta, intencion, titulos)
         vector = vectorizador.transform([tema or pregunta])
         if not vector.nnz:
@@ -164,7 +214,6 @@ class Generador:
             scores = _puntuar_rasgos(pregunta, titulos, scores)
         orden = np.argsort(-scores, kind="stable")
         if intencion == "consultar_tamano":
-            sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
             medida = medida_general(sin_especie)
             if medida:
                 # En preguntas generales usar los apartados de la magnitud
@@ -188,6 +237,18 @@ class Generador:
         entrada = f"question:{pregunta} context:Especie: {especie}. Tema: {tema}. "
         fuentes = []
         fragmentos = self.recuperar(pregunta, especie, intencion)
+        sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
+        if intencion == "consultar_alimentacion" and consulta_canibalismo(sin_especie):
+            if not fragmentos:
+                return f"El libro de {especie} no aporta evidencia suficiente para afirmar que practicara el canibalismo.", "sin_evidencia", []
+            primero = fragmentos[0]
+            oraciones = _oraciones_del_fragmento(primero)
+            if oraciones:
+                # Los apartados presentan la interpretación, el hallazgo y, al
+                # cierre, los límites que impiden generalizar a toda la especie.
+                detalle = oraciones[:2] + (oraciones[-1:] if len(oraciones) > 2 else [])
+                fuente = {k: primero[k] for k in ("id", "archivo", "similitud")}
+                return " ".join(detalle), "extractiva", [fuente]
         if fragmentos and intencion == "consultar_tamano":
             primero = fragmentos[0]
             medida = _medida_del_libro(pregunta, primero)
@@ -198,7 +259,7 @@ class Generador:
             candidato = entrada + f" [{f['id']}] {f['texto']}"
             if len(self.tokenizer(candidato, add_special_tokens=True)["input_ids"]) <= self.max_entrada:
                 entrada = candidato
-                fuentes.append({k: f[k] for k in ("id", "archivo", "similitud")})
+                fuentes.append(f)
 
         if not fuentes:
             return "No encontré información suficiente en el libro.", "sin_evidencia", []
@@ -212,8 +273,13 @@ class Generador:
                 do_sample=False, no_repeat_ngram_size=3,
             )
         respuesta = self.tokenizer.decode(ids[0], skip_special_tokens=True).strip()
+        principal = fuentes[0]
+        fuentes = [{k: f[k] for k in ("id", "archivo", "similitud")} for f in fuentes]
         if not respuesta:
             return "No pude elaborar una respuesta.", "salida_vacia", fuentes
+        detalle = _ampliar_respuesta_breve(respuesta, pregunta, intencion, principal)
+        if detalle:
+            return detalle, "extractiva", fuentes[:1]
         return respuesta, "generada", fuentes
 
 
