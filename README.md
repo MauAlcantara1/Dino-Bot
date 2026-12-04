@@ -1,96 +1,77 @@
 # DinoBot
 
-DinoBot es un chatbot educativo en desarrollo para orientar a visitantes de una exposición sobre dinosaurios. El proyecto es académico y lo realiza un equipo de tres integrantes.
+DinoBot es una guía conversacional en español para una exposición de dinosaurios. Reconoce diez especies, clasifica la intención de la pregunta y busca evidencia en el libro correspondiente. El repositorio incluye el generador mT5 ya entrenado. Para usar el chat, descarga los pesos con Git LFS y ejecuta la aplicación local. Google Colab se utiliza cuando el equipo quiere modificar, evaluar o volver a entrenar el generador DinoBot v9.
 
-## Objetivo del proyecto
+## Ejecutar el chat
 
-La versión final busca reconocer preguntas sobre un catálogo de 8–10 dinosaurios, identificar al menos 10 intenciones y responder con información revisada. También debe manejar preguntas de seguimiento, pedir aclaraciones cuando haya ambigüedad, responder cuando la consulta esté fuera del tema y permitir reiniciar la conversación.
-
-Estos son los objetivos del proyecto; todavía no están implementados por completo.
-
-## Cómo responde el chat
-
-DinoBot detecta las especies y clasifica la intención con el modelo TF-IDF + LinearSVC guardado en `models/clasificador_intenciones.joblib`. Si falta la especie, conserva la pregunta hasta que el visitante la indique. En los mensajes siguientes puede reutilizar la especie de la conversación.
-
-Con la especie y la intención resueltas, el generador busca fragmentos en el capítulo correspondiente del libro. Usa la pregunta original, el recuperador TF-IDF de caracteres y los límites guardados en la exportación de Colab. El paquete v9 recupera hasta tres fragmentos y conserva los que caben completos en 512 tokens. El mT5 ajustado genera la respuesta con un máximo de 128 tokens. El panel de diagnóstico muestra los códigos de los fragmentos que entraron al modelo. Si se mencionan varias especies, el chat consulta cada libro por separado.
-
-## Instalación y ejecución de la interfaz
-
-Ejecuta estos comandos desde la carpeta raíz del repositorio:
+Necesitas Python 3.12, Git y Git LFS. Desde una terminal, clona el proyecto y descarga los pesos del generador (aproximadamente 1,2 GB).
 
 ```bash
+git lfs install
+git clone https://github.com/MauAlcantara1/Dino-Bot.git
+cd Dino-Bot
+git lfs pull
 python -m venv .venv
 ```
 
-Activa el entorno virtual:
+Si ya tienes el repositorio, abre la terminal en su raíz y ejecuta `git lfs pull`. Activa el entorno virtual con el comando de tu sistema.
 
-```powershell
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-```
+| Sistema | Comando |
+|---|---|
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| macOS o Linux | `source .venv/bin/activate` |
 
-```bash
-# macOS o Linux
-source .venv/bin/activate
-```
-
-Instala las dependencias (entorno probado con Python 3.12):
+Instala las dependencias e inicia Gradio desde la raíz del proyecto.
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-Descomprime el archivo `paquete_ajustado.zip` que genera la celda de exportación de Colab. Desde la raíz del repositorio, si el ZIP está en esa carpeta, ejecuta:
-
-```bash
-python -m zipfile -e paquete_ajustado.zip models/paquete_ajustado
-```
-
-También puedes indicar una carpeta ya descomprimida con la variable de entorno `DINOBOT_PAQUETE`. La ruta debe contener `dinobot_config.json`, `modelo/` (pesos y tokenizer) y `resultados/conocimiento_extraido.json`. Los pesos se cargan al recibir la primera consulta resuelta. La aplicación usa CUDA si está disponible y CPU en los demás casos.
-
-Inicia la aplicación:
-
-```bash
 python src/main.py
 ```
 
-Gradio mostrará en la terminal la dirección local para abrir el chatbot. La aplicación se inicia con `share=False`, por lo que no solicita crear un enlace público.
+Abre la dirección local que aparece en la terminal. La primera pregunta que requiere una respuesta carga los pesos en memoria. El generador usa CUDA si está disponible y también funciona en CPU.
 
-Para comprobar la instalación, pregunta «¿Qué comía el T-rex?» y luego «¿Cuánto medía?». En ambas respuestas el diagnóstico debe indicar `generada` y mostrar evidencia del libro de Tyrannosaurus rex. El botón **Limpiar conversación** reinicia la especie y la pregunta pendiente.
+## Probar una conversación
 
-## Datos de prueba
+1. Pregunta **«¿Qué comían el T. rex y el Triceratops?»**. El chat debe distinguir la dieta carnívora del primero y la herbívora del segundo.
+2. Continúa con **«¿Y dónde vivían?»**. El gestor conserva ambas especies y consulta el capítulo de hábitat de cada una.
+3. Pulsa **Limpiar conversación** y pregunta **«¿Cuánto medía?»**. El chat debe pedirte que indiques un dinosaurio.
 
-El archivo `data/prueba.xlsx` tiene una hoja llamada `Ejemplos` y estas columnas:
+El panel de diagnóstico muestra la intención, las especies detectadas o recuperadas del contexto y los códigos de los fragmentos utilizados. Si una respuesta confunde longitud con peso, revisa qué fragmento del capítulo de tamaño recibió el generador. Las puntuaciones de similitud indican coincidencia con la consulta y no miden la veracidad científica de la respuesta.
 
-| Columna | Uso actual |
-|---|---|
-| `id` | Identificador del ejemplo |
-| `texto` | Pregunta que recibe el clasificador |
-| `intencion` | Etiqueta que el clasificador intenta predecir |
-| `especie` | Dinosaurio relacionado con el ejemplo |
-| `periodo` | Periodo geológico asociado |
+## Componentes y datos
 
-El clasificador usa las columnas `texto` e `intencion`. En `data/prueba.xlsx` hay 300 ejemplos repartidos entre diez intenciones. El generador usa en inferencia el corpus incluido en su propio paquete de ajuste.
+| Componente | Archivos | Función |
+|---|---|---|
+| Clasificador de intenciones | `models/clasificador_intenciones.joblib`, `models/clasificador_intenciones.py`, `models/clasificador_intenciones.ipynb` | Identifica la intención con TF-IDF y un SVM lineal. |
+| Datos del clasificador | `data/prueba.xlsx`, `data/DinoBot_dataset_prueba.xlsx` | El primer Excel contiene 324 ejemplos de desarrollo y el segundo, 100 de evaluación histórica. La hoja `Ejemplos` usa `texto` e `intencion` para clasificar. |
+| Libros y pares de preguntas | `documentacion/` | Carpeta destinada a los libros Word y los JSONL por especie. Los Word aportan evidencia identificada por códigos y los JSONL contienen preguntas, respuestas y sus fragmentos esperados. |
+| Generador publicado | `models/paquete_ajustado/` | Contiene la configuración, el tokenizer, los pesos mT5 y el corpus de inferencia en `resultados/conocimiento_extraido.json`. |
+| Diálogo e interfaz | `src/intenciones/`, `src/interfaz/interfaz.py`, `src/main.py` | Reconocen especies y alias, mantienen el contexto, recuperan evidencia y presentan la respuesta en Gradio. |
 
-## Módulos principales
+Las diez intenciones cubren alimentación, tamaño, hábitat, ubicación actual de fósiles, hábitos, época, anatomía, locomoción, crecimiento y descubrimiento. Por ejemplo, «¿dónde vivía?» pregunta por el ambiente o la distribución en vida, mientras que «¿dónde se exhibe su esqueleto?» pregunta por la ubicación actual.
 
-| Ruta | Responsabilidad |
-|---|---|
-| `src/main.py` | Inicia Gradio. |
-| `src/interfaz/interfaz.py` | Gestiona el historial y muestra el diagnóstico. |
-| `src/intenciones/dialogo.py` | Conserva el contexto y dirige las consultas al generador. |
-| `src/intenciones/pruebaDeteccionDino.py` | Reconoce especies y alias. |
-| `src/intenciones/deteccion_intencion.py` | Carga el clasificador y predice la intención. |
-| `src/intenciones/generacion.py` | Carga el paquete, selecciona evidencia y genera la respuesta. |
-| `models/clasificador_intenciones.py` | Entrena el clasificador TF-IDF + LinearSVC. |
+## Modificar el generador DinoBot v9 en Google Colab
 
-## Pendientes para la versión final
+1. Descarga el [notebook DinoBot v9](models/DinoBot_v9_carga_ZIP_%281%29.ipynb). En Google Colab elige **Subir cuaderno** y selecciona el archivo `.ipynb`.
+2. Prepara **un solo ZIP** con los Word (`.docx`) y los JSONL de las especies que vayas a usar. Incluye una versión de cada libro y sus pares correspondientes. Ambos tipos de archivo pueden estar en la raíz del ZIP o en subcarpetas. Los identificadores de `evidencia_esperada` de cada JSONL deben corresponder a fragmentos del Word de esa especie.
+3. Para entrenar, selecciona una GPU en Colab. Ejecuta las celdas en orden y deja `RUTA_ZIP_LOCAL = None`. En la **sección 3** aparecerá el selector para subir el ZIP. La **sección 6** lee los pares automáticamente.
+4. La **sección 10** ajusta el generador y la **sección 11** compara sus respuestas antes y después del ajuste. Reserva la evaluación de `test` para el cierre del experimento.
+5. Tras entrenar, la **sección 14** exporta `paquete_ajustado.zip`. Para probar esa versión en la aplicación, descomprímela en una carpeta propia y configura `DINOBOT_PAQUETE` con la ruta que contiene `dinobot_config.json`, `modelo/` y `resultados/`. Reinicia el chat para cargarla.
 
-- Documentar el etiquetado y las particiones de los datos.
-- Comparar clasificadores con el mismo protocolo y reportar accuracy, precisión, recall, F1 macro y matriz de confusión.
-- Evaluar la precisión científica de las respuestas y el manejo de preguntas fuera de dominio.
-- Completar la documentación y las métricas del equipo.
+El chat usa el corpus incluido en el paquete activo. Al ampliar un Word en `documentacion/`, vuelve a procesar el ZIP en Colab para que la nueva versión del texto se incorpore al siguiente paquete.
 
-## Equipo
+## Pruebas del proyecto
 
-Proyecto académico de tres integrantes. Añadir los nombres y las responsabilidades acordadas por el equipo.
+Desde la raíz y con el entorno virtual activo, ejecuta:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Las pruebas cubren reconocimiento de especies, contexto, división de consultas y selección de fragmentos. Para evaluar la respuesta científica, comprueba también que el texto generado responda a la pregunta y concuerde con los fragmentos del diagnóstico.
+
+## Estado de la entrega académica
+
+La comparación ajustada entre SVM y Naive Bayes está documentada en el [PR de los clasificadores](https://github.com/MauAlcantara1/Dino-Bot/pull/6). Para la entrega, las métricas del reporte deben corresponder al clasificador que carga la aplicación. El notebook DinoBot v9 documenta el experimento complementario de generación de respuestas.
+
+Proyecto académico de un equipo de tres integrantes.
