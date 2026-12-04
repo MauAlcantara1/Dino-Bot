@@ -46,6 +46,26 @@ class TestGeneracion(unittest.TestCase):
                 fuentes = generador.recuperar(pregunta, especie, f"consultar_{tema}")
                 self.assertEqual(fuentes[0]["id"], esperado)
 
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_separar_longitud_altura_y_peso(self, tokenizer, modelo):
+        generador = Generador(PAQUETE_PREDETERMINADO)
+        casos = [
+            ("Cuánto medía el T. rex", "Tyrannosaurus rex", "TAM-01"),
+            ("¿Qué altura tenía?", "Tyrannosaurus rex", "TAM-02"),
+            ("cuánto pesaba?", "Tyrannosaurus rex", "TAM-03"),
+            ("cuánto pesaba?", "Triceratops", "TAM-02"),
+        ]
+        for pregunta, especie, codigo in casos:
+            with self.subTest(especie=especie, pregunta=pregunta):
+                fuentes = generador.recuperar(pregunta, especie, "consultar_tamano")
+                self.assertEqual([f["id"] for f in fuentes], [codigo])
+        texto, estado, fuentes = generador.responder("¿cuánto pesaba?", "Triceratops", "consultar_tamano")
+        self.assertEqual(estado, "extractiva")
+        self.assertEqual(fuentes[0]["id"], "TAM-02")
+        self.assertIn("toneladas", texto)
+        self.assertIn(texto, generador.recuperar("cuánto pesaba?", "Triceratops", "consultar_tamano")[0]["texto"])
+
     def test_paquete_ausente_o_sin_ajuste(self):
         _, diag = self.consultar("¿Cuántos cuernos tenía?")
         self.assertEqual(diag[0]["estado"], "paquete_no_disponible")

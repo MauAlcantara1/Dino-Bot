@@ -1,6 +1,6 @@
 import re
 
-from .generacion import responder_consulta
+from .generacion import medida_general, responder_consulta
 from .pruebaDeteccionDino import ALIAS, extraer_multiples_dinosaurios
 from .deteccion_intencion import clasificar_intencion, modelo
 from .preprocesamiento import limpiar_texto
@@ -75,11 +75,13 @@ def procesar_mensaje(pregunta, contexto=None):
     frase_original, detectadas = extraer_multiples_dinosaurios(pregunta)
     frase = limpiar_texto(frase_original)
     especies = detectadas or list(contexto["especies"])
-    intencion = clasificar_intencion(frase)
+    intencion = "consultar_tamano" if medida_general(frase) else clasificar_intencion(frase)
     consulta = pregunta.strip()
     if intencion is None and detectadas and not frase:
         intencion = contexto.get("intencion_pendiente")
         consulta = contexto.get("pregunta_pendiente") or consulta
+        if intencion is None and contexto.get("ultima_consulta"):
+            intencion, consulta = contexto["ultima_consulta"]
 
     nuevo_contexto = contexto_inicial()
     nuevo_contexto["especies"] = especies
@@ -107,6 +109,11 @@ def procesar_mensaje(pregunta, contexto=None):
                 resultado = f"{nombres[0]}: {resultado}"
             respuestas.append(resultado)
             generacion.extend(detalle)
+            if len(consultas) == 1 and len(nombres) == 1:
+                # Guardar la pregunta además del tema: peso y longitud
+                # comparten intención. Quitar la especie que se reemplazará.
+                reutilizable, _ = extraer_multiples_dinosaurios(texto)
+                nuevo_contexto["ultima_consulta"] = (tema, reutilizable)
         respuesta = "\n\n".join(respuestas)
 
     diagnostico = {

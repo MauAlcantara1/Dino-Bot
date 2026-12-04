@@ -114,5 +114,23 @@ class TestDialogo(unittest.TestCase):
         generar.assert_called_once_with("¿Qué comía?", "consultar_alimentacion", ["Tyrannosaurus rex"])
         self.assertEqual(respuesta, "Respuesta del modelo")
 
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", []))
+    def test_cambio_de_especie_conserva_la_pregunta_de_peso(self, generar):
+        _, estado, _ = procesar_mensaje("Cuánto medía el T. rex")
+        _, estado, _ = procesar_mensaje("cuánto pesaba?", estado)
+        _, _, debug = procesar_mensaje("¿Y el Triceratops?", estado)
+        generar.assert_called_with("cuánto pesaba?", "consultar_tamano", ["Triceratops"])
+        self.assertEqual(debug["especies_contexto"], ["Triceratops"])
+        generar.reset_mock()
+        procesar_mensaje("¿Y el Triceratops?", contexto_inicial())
+        generar.assert_not_called()
+
+    @patch("intenciones.dialogo.responder_consulta", return_value=("Respuesta", []))
+    def test_seguimiento_reemplaza_el_nombre_anterior(self, generar):
+        _, estado, _ = procesar_mensaje("¿Dónde vivía el Spinosaurus?")
+        procesar_mensaje("¿Y el Triceratops?", estado)
+        generar.assert_called_with("¿Dónde vivía?", "consultar_habitat", ["Triceratops"])
+
+
 if __name__ == "__main__":
     unittest.main()

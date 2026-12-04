@@ -32,6 +32,43 @@ _CONSULTAS_GENERALES = {
 }
 
 
+# Coincidencia de la pregunta completa: «¿cuánto medía su cráneo?» conserva
+# la búsqueda específica y no se convierte en una consulta de longitud corporal.
+_MEDIDAS = {
+    "longitud": r"cuanto (?:media|mide)n?(?: de (?:largo|longitud))?",
+    "masa": r"cuanto (?:pesa|pesaba)n?|(?:cuanto|cuando) (?:llega|llegaba)n? a pesar",
+    "altura": r"que altura (?:tenia|tiene)n?|cuanto (?:media|mide)n? de (?:alto|altura)",
+}
+
+
+_TITULOS_MEDIDA = {
+    "longitud": r"longitud(?: corporal| total| estimada| de adulto| de d)?",
+    "masa": r"masa(?: corporal| estimada| de d)?",
+    "altura": r"altura (?:a cadera|postura|variacion|proporciones)",
+}
+
+
+def medida_general(frase_sin_especie):
+    frase = limpiar_texto(frase_sin_especie)
+    return next((m for m, patron in _MEDIDAS.items() if re.fullmatch(patron, frase)), None)
+
+
+def _medida_del_libro(pregunta, fragmento):
+    sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
+    medida = medida_general(sin_especie)
+    if not medida:
+        return None
+    # Conservar las abreviaturas científicas como «T. rex» o «D. carnegii».
+    partes = re.split(r"(?<!\b[A-Z])\.\s+", fragmento["texto"], maxsplit=2)
+    if len(partes) < 2 or not re.fullmatch(_TITULOS_MEDIDA[medida], limpiar_texto(partes[0])):
+        return None
+    oracion = partes[1].rstrip(".")
+    unidad = r"toneladas?|kilogramos?|kg" if medida == "masa" else r"metros?|centimetros?|m"
+    if re.search(rf"\b(?:{unidad})\b", limpiar_texto(oracion)):
+        return oracion + "."
+    return None
+
+
 def _tema_general(pregunta, intencion, titulos):
     if intencion not in _CONSULTAS_GENERALES:
         return None
@@ -125,7 +162,21 @@ class Generador:
             scores = (por_titulo + scores) / 2
         elif intencion == "consultar_anatomia":
             scores = _puntuar_rasgos(pregunta, titulos, scores)
-        orden = np.argsort(-scores, kind="stable")[:self.top_k]
+        orden = np.argsort(-scores, kind="stable")
+        if intencion == "consultar_tamano":
+            sin_especie, _ = extraer_multiples_dinosaurios(pregunta)
+            medida = medida_general(sin_especie)
+            if medida:
+                # En preguntas generales usar los apartados de la magnitud
+                # solicitada. Si el libro organiza el tema de otra manera,
+                # conservar la búsqueda habitual.
+                pertinentes = [
+                    i for i in orden
+                    if re.fullmatch(_TITULOS_MEDIDA[medida], limpiar_texto(titulos[i]))
+                ]
+                if pertinentes:
+                    orden = pertinentes
+        orden = orden[:self.top_k]
         return [
             {**fragmentos[i], "similitud": float(scores[i])}
             for i in orden if scores[i] > self.umbral
@@ -136,7 +187,14 @@ class Generador:
         tema = intencion.removeprefix("consultar_").replace("_", " ")
         entrada = f"question:{pregunta} context:Especie: {especie}. Tema: {tema}. "
         fuentes = []
-        for f in self.recuperar(pregunta, especie, intencion):
+        fragmentos = self.recuperar(pregunta, especie, intencion)
+        if fragmentos and intencion == "consultar_tamano":
+            primero = fragmentos[0]
+            medida = _medida_del_libro(pregunta, primero)
+            if medida:
+                fuente = {k: primero[k] for k in ("id", "archivo", "similitud")}
+                return medida, "extractiva", [fuente]
+        for f in fragmentos:
             candidato = entrada + f" [{f['id']}] {f['texto']}"
             if len(self.tokenizer(candidato, add_special_tokens=True)["input_ids"]) <= self.max_entrada:
                 entrada = candidato
