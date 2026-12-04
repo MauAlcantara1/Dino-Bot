@@ -1,7 +1,7 @@
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import TfidfTransformer, TfidfVectorizer
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import make_pipeline, make_union
 from sklearn.svm import LinearSVC
 from pathlib import Path
 import joblib
@@ -10,6 +10,7 @@ import sys
 BASE_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE_DIR / "src"))
 from intenciones.preprocesamiento import limpiar_texto
+from intenciones.representacion import VocabularioStem
 
 RUTA_EXCEL = BASE_DIR / "data" / "prueba.xlsx"
 RUTA_MODELO = Path(__file__).resolve().with_name(
@@ -35,8 +36,11 @@ def entrenar_clasificador(ruta_excel):
     )
 
     modelo = make_pipeline(
-        TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), strip_accents="unicode"),
-        LinearSVC(class_weight="balanced", random_state=0),
+        make_union(
+            make_pipeline(VocabularioStem(), TfidfTransformer(sublinear_tf=True)),
+            TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True),
+        ),
+        LinearSVC(C=1.0, random_state=42),
     )
     modelo.fit(X_train, y_train)
     exactitud = modelo.score(X_test, y_test)

@@ -1,0 +1,17 @@
+{
+  "python": "3.14.6",
+  "scikit_learn": "1.9.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "nltk": "3.10.4",
+  "joblib": "1.6.0",
+  "procedimiento": "Reentrenamiento con los 324 ejemplos de desarrollo, representación y parámetros SVM seleccionados en el notebook, random_state=42.",
+  "preguntas_comparadas": 424,
+  "predicciones_distintas_del_modelo_original": 0,
+  "max_diferencia_puntuacion": 0.0912729733229205,
+  "accuracy_100_historicas": 0.72,
+  "f1_macro_100_historicas": 0.7135370786763976,
+  "sha256": "c5322ea8d63977a94a64a10492dd9e49dbc5f9a6e267498e5d3dcbfb96dd7b9d",
+  "predicciones_chat_iguales_al_pipeline_en_100": 100
+}

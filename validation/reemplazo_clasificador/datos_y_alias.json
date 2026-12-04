@@ -1,0 +1,326 @@
+{
+  "alias": {
+    "total": 268,
+    "correctos": 268,
+    "fallos": []
+  },
+  "sin_libro": {
+    "total": 40,
+    "fallos": [],
+    "llamadas_al_generador": 0
+  },
+  "corpus": {
+    "especies": 10,
+    "capitulos": 100,
+    "fragmentos": 557,
+    "capitulos_vacios": [],
+    "ids_duplicados_por_especie": [],
+    "alias_coinciden_con_config": true
+  },
+  "prueba.xlsx": {
+    "n": 324,
+    "correctos": 324,
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "reporte": {
+      "consultar_alimentacion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_anatomia": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_crecimiento": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_descubrimiento": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_epoca": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_habitat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 42.0
+      },
+      "consultar_habitos": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_locomocion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_tamano": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "consultar_ubicacion_actual": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 42.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 324.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 324.0
+      }
+    },
+    "errores": []
+  },
+  "DinoBot_dataset_prueba.xlsx": {
+    "n": 100,
+    "correctos": 72,
+    "accuracy": 0.72,
+    "f1_macro": 0.7135370786763976,
+    "reporte": {
+      "consultar_alimentacion": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1-score": 0.8235294117647058,
+        "support": 10.0
+      },
+      "consultar_anatomia": {
+        "precision": 0.6363636363636364,
+        "recall": 0.7,
+        "f1-score": 0.6666666666666666,
+        "support": 10.0
+      },
+      "consultar_crecimiento": {
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1-score": 0.5555555555555556,
+        "support": 10.0
+      },
+      "consultar_descubrimiento": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8,
+        "support": 10.0
+      },
+      "consultar_epoca": {
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1-score": 0.9,
+        "support": 10.0
+      },
+      "consultar_habitat": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 10.0
+      },
+      "consultar_habitos": {
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1-score": 0.5,
+        "support": 10.0
+      },
+      "consultar_locomocion": {
+        "precision": 0.7272727272727273,
+        "recall": 0.8,
+        "f1-score": 0.7619047619047619,
+        "support": 10.0
+      },
+      "consultar_tamano": {
+        "precision": 0.5555555555555556,
+        "recall": 0.5,
+        "f1-score": 0.5263157894736842,
+        "support": 10.0
+      },
+      "consultar_ubicacion_actual": {
+        "precision": 0.5625,
+        "recall": 0.9,
+        "f1-score": 0.6923076923076923,
+        "support": 10.0
+      },
+      "accuracy": 0.72,
+      "macro avg": {
+        "precision": 0.730669191919192,
+        "recall": 0.7200000000000001,
+        "f1-score": 0.7135370786763976,
+        "support": 100.0
+      },
+      "weighted avg": {
+        "precision": 0.730669191919192,
+        "recall": 0.72,
+        "f1-score": 0.7135370786763974,
+        "support": 100.0
+      }
+    },
+    "errores": [
+      {
+        "texto": "¿Era capaz de alcanzar varias décadas de vida?",
+        "esperado": "consultar_crecimiento",
+        "obtenido": "consultar_locomocion"
+      },
+      {
+        "texto": "¿Qué envergadura tenía su cuerpo de extremo a extremo?",
+        "esperado": "consultar_tamano",
+        "obtenido": "consultar_anatomia"
+      },
+      {
+        "texto": "¿Dónde encaja en la línea del tiempo de la vida terrestre?",
+        "esperado": "consultar_epoca",
+        "obtenido": "consultar_habitat"
+      },
+      {
+        "texto": "¿Se conoce algún resto fósil de una de sus comidas?",
+        "esperado": "consultar_alimentacion",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Los fósiles permiten determinar sus proporciones totales?",
+        "esperado": "consultar_tamano",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Había orificios en los huesos de la cara?",
+        "esperado": "consultar_anatomia",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Pesaban lo mismo los adultos de la especie?",
+        "esperado": "consultar_tamano",
+        "obtenido": "consultar_crecimiento"
+      },
+      {
+        "texto": "¿Qué colección paleontológica custodia el material de referencia?",
+        "esperado": "consultar_ubicacion_actual",
+        "obtenido": "consultar_descubrimiento"
+      },
+      {
+        "texto": "¿El nombre original sigue siendo válido en la actualidad?",
+        "esperado": "consultar_descubrimiento",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Hay indicios de canibalismo en esta especie?",
+        "esperado": "consultar_alimentacion",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Qué indican las zonas de tejido óseo recién formado?",
+        "esperado": "consultar_crecimiento",
+        "obtenido": "consultar_anatomia"
+      },
+      {
+        "texto": "¿Su caja torácica era robusta?",
+        "esperado": "consultar_anatomia",
+        "obtenido": "consultar_tamano"
+      },
+      {
+        "texto": "¿Tenía alguna estrategia para evitar conflictos?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_anatomia"
+      },
+      {
+        "texto": "Si lo acostáramos junto a una cancha, ¿qué fracción ocuparía?",
+        "esperado": "consultar_tamano",
+        "obtenido": "consultar_habitos"
+      },
+      {
+        "texto": "¿Se han calculado las distancias entre sus pisadas sucesivas?",
+        "esperado": "consultar_locomocion",
+        "obtenido": "consultar_tamano"
+      },
+      {
+        "texto": "¿Pasaba largos ratos inmóvil esperando una oportunidad de ataque?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_crecimiento"
+      },
+      {
+        "texto": "¿Era tranquilo o se peleaba mucho?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_locomocion"
+      },
+      {
+        "texto": "¿Usaba las extremidades anteriores para impulsarse al avanzar?",
+        "esperado": "consultar_locomocion",
+        "obtenido": "consultar_habitos"
+      },
+      {
+        "texto": "¿Había individuos excepcionalmente enormes?",
+        "esperado": "consultar_tamano",
+        "obtenido": "consultar_crecimiento"
+      },
+      {
+        "texto": "¿Marcaba su territorio de alguna manera?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_habitat"
+      },
+      {
+        "texto": "¿Hay impresiones fosilizadas del revestimiento de su cuerpo?",
+        "esperado": "consultar_anatomia",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Estaba en lo más alto de la cadena trófica?",
+        "esperado": "consultar_alimentacion",
+        "obtenido": "consultar_anatomia"
+      },
+      {
+        "texto": "¿Los individuos inmaduros se confundieron alguna vez con especies distintas?",
+        "esperado": "consultar_crecimiento",
+        "obtenido": "consultar_descubrimiento"
+      },
+      {
+        "texto": "¿Hay un artículo histórico donde se estableció formalmente la especie?",
+        "esperado": "consultar_descubrimiento",
+        "obtenido": "consultar_ubicacion_actual"
+      },
+      {
+        "texto": "¿Los sentidos le permitían advertir peligros a distancia?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_locomocion"
+      },
+      {
+        "texto": "¿Existía un estirón parecido al de la adolescencia humana?",
+        "esperado": "consultar_crecimiento",
+        "obtenido": "consultar_epoca"
+      },
+      {
+        "texto": "¿Los adultos vigilaban mientras los pequeños descansaban?",
+        "esperado": "consultar_habitos",
+        "obtenido": "consultar_tamano"
+      },
+      {
+        "texto": "¿Cuánto tiempo transcurría desde la eclosión hasta la etapa adulta?",
+        "esperado": "consultar_crecimiento",
+        "obtenido": "consultar_tamano"
+      }
+    ]
+  },
+  "textos_compartidos_entre_excel": 0
+}

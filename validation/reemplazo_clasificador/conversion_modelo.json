@@ -1,0 +1,12 @@
+{
+  "scikit_learn": "1.6.1",
+  "archivo_origen_sha256": "029ff377422cbca65ad1057dca497340bbbc736a4b348a7caa4184d5b636b13a",
+  "archivo_convertido_sha256": "74f10cfa3599a6dfed0c96eda89f3ea5854b27afb0bfe3d8a38e61d927cec48b",
+  "preguntas_comparadas": 424,
+  "predicciones_identicas": true,
+  "puntuaciones_identicas": true,
+  "coeficientes_sesgos_y_clases_identicos": true,
+  "transformador_portable": "intenciones.representacion.VocabularioStem",
+  "accuracy_100_historicas": 0.72,
+  "f1_macro_100_historicas": 0.7135370786763976
+}

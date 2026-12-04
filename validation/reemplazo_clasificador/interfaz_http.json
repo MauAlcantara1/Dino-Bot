@@ -1,0 +1,38 @@
+[
+  {
+    "caso": "Enviar Iguanodon mediante HTTP",
+    "correcto": true
+  },
+  {
+    "caso": "Respuesta y diagnóstico serializados",
+    "correcto": true
+  },
+  {
+    "caso": "Crear un chat independiente",
+    "correcto": true
+  },
+  {
+    "caso": "El segundo chat empieza sin especie",
+    "correcto": true
+  },
+  {
+    "caso": "Volver al primer chat conserva su contexto",
+    "correcto": true
+  },
+  {
+    "caso": "Ignorar un mensaje vacío",
+    "correcto": true
+  },
+  {
+    "caso": "Limpiar el chat activo",
+    "correcto": true
+  },
+  {
+    "caso": "El otro chat conserva sus mensajes",
+    "correcto": true
+  },
+  {
+    "caso": "Otra sesión HTTP empieza sin historial",
+    "correcto": true
+  }
+]

@@ -1,0 +1,1216 @@
+{
+  "dispositivo": "cpu",
+  "casos": [
+    {
+      "pregunta": "¿Y el Iguanodon?",
+      "respuesta": "Actualmente no dispongo de un libro sobre Iguanodon.\n\nPuedes preguntarme sobre estos dinosaurios:\n- Tyrannosaurus rex\n- Triceratops\n- Stegosaurus\n- Brachiosaurus\n- Ankylosaurus\n- Velociraptor\n- Spinosaurus\n- Parasaurolophus\n- Diplodocus\n- Allosaurus",
+      "segundos": 0.001,
+      "diagnostico": {
+        "texto_sin_especies": "¿Y?",
+        "texto_clasificado": "",
+        "intencion": null,
+        "consultas": [
+          {
+            "pregunta": "¿Y el Iguanodon?",
+            "intencion": null,
+            "especies": [
+              "Iguanodon"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Iguanodon"
+        ],
+        "especies_contexto": [
+          "Iguanodon"
+        ],
+        "especies_disponibles": [],
+        "especies_no_disponibles": [
+          "Iguanodon"
+        ],
+        "generacion": [
+          {
+            "especie": "Iguanodon",
+            "estado": "especie_no_disponible",
+            "evidencia": []
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Tyrannosaurus rex?",
+      "respuesta": "Tyrannosaurus rex, llamado tiranosaurio rex o T. rex, era un dinosaurio carnívoro terrestre que se alimentaba de tejidos de otros animales. Entre los grandes herbívoros con los que compartió ambiente se encontraban Triceratops y Edmontosaurus. La dentición gruesa y aserrada, la musculatura mandibular reconstruida y las marcas dejadas en fósiles permiten inferir que podía desgarrar carne y fracturar huesos.",
+      "segundos": 0.006,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Tyrannosaurus rex?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_contexto": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.38753921402655817
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Triceratops?",
+      "respuesta": "Triceratops, conocido en español como tricerátops, era un dinosaurio herbívoro: obtenía su alimento de las plantas. Sus tres cuernos no eran instrumentos para desgarrar carne y su boca estaba especializada en cortar vegetación. La parte anterior formaba un pico, mientras que los dientes de las mejillas se organizaban en baterías que producían superficies de corte.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Triceratops?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.41707855863819615
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Stegosaurus?",
+      "respuesta": "Stegosaurus stenops, el estegosaurio, era herbívoro: obtenía su alimento de las plantas. No era un dinosaurio carnívoro pese a las espinas de su cola, que pertenecían al aparato defensivo y no a las mandíbulas. La región anterior de la boca carecía de dientes y sostenía un pico, mientras que las piezas dentales de la parte posterior intervenían en el procesamiento de los vegetales.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Stegosaurus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Stegosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Stegosaurus"
+        ],
+        "especies_contexto": [
+          "Stegosaurus"
+        ],
+        "especies_disponibles": [
+          "Stegosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Stegosaurus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Stegosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.37156886155849245
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Brachiosaurus?",
+      "respuesta": "Brachiosaurus altithorax, conocido como braquiosaurio, era herbívoro: se alimentaba principalmente de plantas, no de carne. Era un saurópodo, un dinosaurio de cuerpo voluminoso, cuello largo y cabeza relativamente pequeña. El cráneo atribuido a la especie y las comparaciones con otros saurópodos respaldan la interpretación de una dieta vegetal.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Brachiosaurus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Brachiosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Brachiosaurus"
+        ],
+        "especies_contexto": [
+          "Brachiosaurus"
+        ],
+        "especies_disponibles": [
+          "Brachiosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Brachiosaurus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Brachiosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.3841008059944289
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Ankylosaurus?",
+      "respuesta": "Ankylosaurus magniventris, el anquilosaurio, era principalmente herbívoro: obtenía su alimento de las plantas. Esta interpretación se basa en el pico anterior, la forma de las mandíbulas y los pequeños dientes situados detrás del pico. En conjunto, estas estructuras eran adecuadas para recoger y procesar material vegetal, no para desgarrar grandes presas como lo haría un terópodo carnívoro.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Ankylosaurus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Ankylosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Ankylosaurus"
+        ],
+        "especies_contexto": [
+          "Ankylosaurus"
+        ],
+        "especies_disponibles": [
+          "Ankylosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Ankylosaurus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Ankylosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.6155905678417205
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Velociraptor?",
+      "respuesta": "Velociraptor mongoliensis, el velociraptor, era un dinosaurio carnívoro que obtenía alimento de otros animales. Su dentición puntiaguda y curvada es compatible con la captura de presas y el corte de carne. Entre las evidencias fósiles figuran un enfrentamiento con Protoceratops, marcas de alimentación en huesos de un herbívoro parecido a Protoceratops y un fragmento de hueso de pterosaurio en la región digestiva de un ejemplar.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Velociraptor?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Velociraptor"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Velociraptor"
+        ],
+        "especies_contexto": [
+          "Velociraptor"
+        ],
+        "especies_disponibles": [
+          "Velociraptor"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Velociraptor",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Velociraptor_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.36794078688026716
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Spinosaurus?",
+      "respuesta": "Spinosaurus aegyptiacus, el espinosaurio, era carnívoro y probablemente obtenía una parte importante de su alimento de los peces. El hocico largo y estrecho y los dientes de forma cónica se ajustan mejor a sujetar animales resbaladizos que a cortar grandes porciones de carne mediante dientes aserrados. La comparación con otros espinosáuridos respalda esta interpretación.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Spinosaurus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Spinosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Spinosaurus"
+        ],
+        "especies_contexto": [
+          "Spinosaurus"
+        ],
+        "especies_disponibles": [
+          "Spinosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Spinosaurus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Spinosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.33479848287671327
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Parasaurolophus?",
+      "respuesta": "Parasaurolophus, el parasaurolofo, era un dinosaurio herbívoro, es decir, su alimentación se basaba en plantas. Pertenecía a los hadrosáuridos, llamados dinosaurios de pico de pato por la forma ensanchada del extremo del hocico. La parte delantera de la boca recogía el alimento y los dientes de las mandíbulas lo procesaban después.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Parasaurolophus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Parasaurolophus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Parasaurolophus"
+        ],
+        "especies_contexto": [
+          "Parasaurolophus"
+        ],
+        "especies_disponibles": [
+          "Parasaurolophus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Parasaurolophus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Parasaurolophus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.5669124752834419
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Diplodocus?",
+      "respuesta": "Diplodocus, llamado diplodoco, era un dinosaurio saurópodo herbívoro: obtenía su alimento de las plantas. Sus dientes eran estrechos y se concentraban en la parte anterior de las mandíbulas, formando una hilera capaz de recoger o arrancar vegetación. A diferencia de los dientes cortantes de los terópodos carnívoros, su dentición estaba especializada en obtener alimento vegetal.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Diplodocus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Diplodocus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Diplodocus"
+        ],
+        "especies_contexto": [
+          "Diplodocus"
+        ],
+        "especies_disponibles": [
+          "Diplodocus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Diplodocus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Diplodocus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.5416168476790901
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comía el Allosaurus?",
+      "respuesta": "Allosaurus, conocido en español como alosaurio, era carnívoro: se alimentaba de tejidos de otros animales y no era un dinosaurio herbívoro. Pertenecía a los terópodos, grupo de dinosaurios al que pertenecen numerosos carnívoros bípedos. Sus dientes curvados, aplanados lateralmente y provistos de bordes aserrados permitían cortar carne.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comía?",
+        "texto_clasificado": "que comia",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía el Allosaurus?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Allosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Allosaurus"
+        ],
+        "especies_contexto": [
+          "Allosaurus"
+        ],
+        "especies_disponibles": [
+          "Allosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Allosaurus",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Allosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.41103209087468695
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Qué comían el T-rex y el Triceratops?",
+      "respuesta": "Tyrannosaurus rex: Tyrannosaurus rex, llamado tiranosaurio rex o T. rex, era un dinosaurio carnívoro terrestre que se alimentaba de tejidos de otros animales. Entre los grandes herbívoros con los que compartió ambiente se encontraban Triceratops y Edmontosaurus. La dentición gruesa y aserrada, la musculatura mandibular reconstruida y las marcas dejadas en fósiles permiten inferir que podía desgarrar carne y fracturar huesos.\n\nTriceratops: Triceratops, conocido en español como tricerátops, era un dinosaurio herbívoro: obtenía su alimento de las plantas. Sus tres cuernos no eran instrumentos para desgarrar carne y su boca estaba especializada en cortar vegetación. La parte anterior formaba un pico, mientras que los dientes de las mejillas se organizaban en baterías que producían superficies de corte.",
+      "segundos": 0.007,
+      "diagnostico": {
+        "texto_sin_especies": "¿Qué comían y?",
+        "texto_clasificado": "que comian",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿Qué comía Tyrannosaurus rex?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          },
+          {
+            "pregunta": "¿Qué comía Triceratops?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Tyrannosaurus rex",
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Tyrannosaurus rex",
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex",
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.38753921402655817
+              }
+            ]
+          },
+          {
+            "especie": "Triceratops",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-01",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.41707855863819615
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Y dónde vivían?",
+      "respuesta": "Tyrannosaurus rex: En el oeste de América del Norte durante el final del Cretácico.\n\nTriceratops: En el oeste de América del Norte durante los últimos millones de años del Cretácico.",
+      "segundos": 10.63,
+      "diagnostico": {
+        "texto_sin_especies": "¿Y dónde vivían?",
+        "texto_clasificado": "donde vivian",
+        "intencion": "consultar_habitat",
+        "consultas": [
+          {
+            "pregunta": "¿Dónde vivía Tyrannosaurus rex?",
+            "intencion": "consultar_habitat",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          },
+          {
+            "pregunta": "¿Dónde vivía Triceratops?",
+            "intencion": "consultar_habitat",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [],
+        "especies_contexto": [
+          "Tyrannosaurus rex",
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex",
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "HAB-01",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.6131950780614766
+              },
+              {
+                "id": "HAB-03",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.09246629378753464
+              }
+            ]
+          },
+          {
+            "especie": "Triceratops",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "HAB-01",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.6129234558110781
+              },
+              {
+                "id": "HAB-05",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.09062445723397619
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Cuánto medía el T-rex?",
+      "respuesta": "Un Tyrannosaurus rex adulto grande podía medir aproximadamente 12 metros de longitud corporal, del hocico al extremo de la cola, según el Natural History Museum de Londres.",
+      "segundos": 0.004,
+      "diagnostico": {
+        "texto_sin_especies": "¿Cuánto medía?",
+        "texto_clasificado": "cuanto media",
+        "intencion": "consultar_tamano",
+        "consultas": [
+          {
+            "pregunta": "¿Cuánto medía el T-rex?",
+            "intencion": "consultar_tamano",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_contexto": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "TAM-01",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.08298891405807615
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Cuánto pesaba?",
+      "respuesta": "Un Tyrannosaurus rex de tamaño normal probablemente pesaba entre 5 000 y 7 000 kg, equivalentes a 5–7 toneladas métricas, según el Natural History Museum de Londres; algunos individuos excepcionales superaban las 8 toneladas estimadas.",
+      "segundos": 0.003,
+      "diagnostico": {
+        "texto_sin_especies": "¿Cuánto pesaba?",
+        "texto_clasificado": "cuanto pesaba",
+        "intencion": "consultar_tamano",
+        "consultas": [
+          {
+            "pregunta": "¿Cuánto pesaba?",
+            "intencion": "consultar_tamano",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          }
+        ],
+        "especies_detectadas": [],
+        "especies_contexto": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "TAM-03",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.08350910972507797
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Y el Iguanodon?",
+      "respuesta": "Actualmente no dispongo de un libro sobre Iguanodon.\n\nPuedes preguntarme sobre estos dinosaurios:\n- Tyrannosaurus rex\n- Triceratops\n- Stegosaurus\n- Brachiosaurus\n- Ankylosaurus\n- Velociraptor\n- Spinosaurus\n- Parasaurolophus\n- Diplodocus\n- Allosaurus",
+      "segundos": 0.001,
+      "diagnostico": {
+        "texto_sin_especies": "¿Y?",
+        "texto_clasificado": "",
+        "intencion": "consultar_tamano",
+        "consultas": [
+          {
+            "pregunta": "¿Cuánto pesaba?",
+            "intencion": "consultar_tamano",
+            "especies": [
+              "Iguanodon"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Iguanodon"
+        ],
+        "especies_contexto": [
+          "Iguanodon"
+        ],
+        "especies_disponibles": [],
+        "especies_no_disponibles": [
+          "Iguanodon"
+        ],
+        "generacion": [
+          {
+            "especie": "Iguanodon",
+            "estado": "especie_no_disponible",
+            "evidencia": []
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Y el Triceratops?",
+      "respuesta": "La masa corporal de un Triceratops adulto se estima habitualmente en varias toneladas: Museums Victoria y el Redpath Museum ofrecen de seis a doce toneladas métricas, equivalentes a 6000–12000 kg.",
+      "segundos": 0.006,
+      "diagnostico": {
+        "texto_sin_especies": "¿Y?",
+        "texto_clasificado": "",
+        "intencion": "consultar_tamano",
+        "consultas": [
+          {
+            "pregunta": "¿Cuánto pesaba?",
+            "intencion": "consultar_tamano",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "TAM-02",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.08584236286273261
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Tenía tres cuernos el Triceratops?",
+      "respuesta": "Sí. Tenía tres cuernos principales: uno sobre la nariz y dos sobre los ojos, denominados supraorbitales o postorbitales en la literatura.",
+      "segundos": 4.168,
+      "diagnostico": {
+        "texto_sin_especies": "¿Tenía tres cuernos?",
+        "texto_clasificado": "tenia tres cuernos",
+        "intencion": "consultar_anatomia",
+        "consultas": [
+          {
+            "pregunta": "¿Tenía tres cuernos el Triceratops?",
+            "intencion": "consultar_anatomia",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "ANAT-02",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Para qué los usaba?",
+      "respuesta": "Triceratops tenía tres cuernos principales: uno sobre la nariz y dos sobre los ojos, denominados supraorbitales o postorbitales en la literatura. La función de defensa es plausible y también se han propuesto usos sociales.",
+      "segundos": 0.007,
+      "diagnostico": {
+        "texto_sin_especies": "¿Para qué los usaba?",
+        "texto_clasificado": "para que usaba",
+        "intencion": "consultar_anatomia",
+        "consultas": [
+          {
+            "pregunta": "¿Para qué usaba sus cuernos?",
+            "intencion": "consultar_anatomia",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ANAT-02",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.49260263786299135
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Atacaba con ellos?",
+      "respuesta": "Existen pruebas compatibles con enfrentamientos entre individuos de Triceratops, incluso sin intervención de un depredador. El patrón concuerda con la hipótesis de contacto entre cuernos y una función protectora del volante. El resultado es una asociación de lesiones, no una observación directa de los combates.",
+      "segundos": 0.005,
+      "diagnostico": {
+        "texto_sin_especies": "¿Atacaba con ellos?",
+        "texto_clasificado": "atacaba con ellos",
+        "intencion": "consultar_habitos",
+        "consultas": [
+          {
+            "pregunta": "¿Atacaba con sus cuernos?",
+            "intencion": "consultar_habitos",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "HABT-02",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.24487303339627994
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿El T-rex era caníbal?",
+      "respuesta": "Se ha documentado evidencia compatible con canibalismo en Tyrannosaurus rex, es decir, consumo de individuos de su propia especie. Longrich y colaboradores publicaron en 2010 el análisis de cuatro ejemplares de T. rex con marcas de dientes de un gran terópodo. Sin embargo, no puede calcularse una frecuencia poblacional con cuatro casos y no se sabe si los consumidores mataron a los animales o aprovecharon sus cadáveres.",
+      "segundos": 0.003,
+      "diagnostico": {
+        "texto_sin_especies": "¿ era caníbal?",
+        "texto_clasificado": "era canibal",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿El T-rex era caníbal?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_contexto": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "extractiva",
+            "evidencia": [
+              {
+                "id": "ALIM-06",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.2648731925173012
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Y el Triceratops?",
+      "respuesta": "El libro de Triceratops no aporta evidencia suficiente para afirmar que practicara el canibalismo.",
+      "segundos": 0.001,
+      "diagnostico": {
+        "texto_sin_especies": "¿Y?",
+        "texto_clasificado": "",
+        "intencion": "consultar_alimentacion",
+        "consultas": [
+          {
+            "pregunta": "¿ era caníbal?",
+            "intencion": "consultar_alimentacion",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "sin_evidencia",
+            "evidencia": []
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿En qué época vivió el T-rex?",
+      "respuesta": "En el Maastrichtiense, la última etapa del Cretácico.",
+      "segundos": 2.394,
+      "diagnostico": {
+        "texto_sin_especies": "¿En qué época vivió?",
+        "texto_clasificado": "en que epoca vivio",
+        "intencion": "consultar_epoca",
+        "consultas": [
+          {
+            "pregunta": "¿En qué época vivió el T-rex?",
+            "intencion": "consultar_epoca",
+            "especies": [
+              "Tyrannosaurus rex"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_contexto": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_disponibles": [
+          "Tyrannosaurus rex"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Tyrannosaurus rex",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "EPO-01",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.17975706500028446
+              },
+              {
+                "id": "EPO-03",
+                "archivo": "DinoBot_Tyrannosaurus_rex_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.09335038293813672
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Cómo caminaba el Velociraptor?",
+      "respuesta": "Caminaba principalmente apoyoando los dedos tercero y cuarto de cada pie.",
+      "segundos": 3.977,
+      "diagnostico": {
+        "texto_sin_especies": "¿Cómo caminaba?",
+        "texto_clasificado": "como caminaba",
+        "intencion": "consultar_locomocion",
+        "consultas": [
+          {
+            "pregunta": "¿Cómo caminaba el Velociraptor?",
+            "intencion": "consultar_locomocion",
+            "especies": [
+              "Velociraptor"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Velociraptor"
+        ],
+        "especies_contexto": [
+          "Velociraptor"
+        ],
+        "especies_disponibles": [
+          "Velociraptor"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Velociraptor",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "LOC-02",
+                "archivo": "DinoBot_Velociraptor_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.18457344391728472
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Quién descubrió el Diplodocus?",
+      "respuesta": "Benjamin Mudge y Samuel Wendell Williston, cerca de Cañon City, Colorado.",
+      "segundos": 2.929,
+      "diagnostico": {
+        "texto_sin_especies": "¿Quién descubrió?",
+        "texto_clasificado": "quien descubrio",
+        "intencion": "consultar_descubrimiento",
+        "consultas": [
+          {
+            "pregunta": "¿Quién descubrió el Diplodocus?",
+            "intencion": "consultar_descubrimiento",
+            "especies": [
+              "Diplodocus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Diplodocus"
+        ],
+        "especies_contexto": [
+          "Diplodocus"
+        ],
+        "especies_disponibles": [
+          "Diplodocus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Diplodocus",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "DESC-03",
+                "archivo": "DinoBot_Diplodocus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.3076181671050337
+              },
+              {
+                "id": "DESC-01",
+                "archivo": "DinoBot_Diplodocus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.2188608001877592
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Dónde se exhiben los fósiles del Triceratops?",
+      "respuesta": "El Redpath Museum, en Montreal, presenta una reconstrucción basada en los huesos originales y señala que fue exhibida al público desde 2008.",
+      "segundos": 4.044,
+      "diagnostico": {
+        "texto_sin_especies": "¿Dónde se exhiben los fósiles del?",
+        "texto_clasificado": "donde se exhiben fosiles del",
+        "intencion": "consultar_ubicacion_actual",
+        "consultas": [
+          {
+            "pregunta": "¿Dónde se exhiben los fósiles del Triceratops?",
+            "intencion": "consultar_ubicacion_actual",
+            "especies": [
+              "Triceratops"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Triceratops"
+        ],
+        "especies_contexto": [
+          "Triceratops"
+        ],
+        "especies_disponibles": [
+          "Triceratops"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Triceratops",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "UBIC-06",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.1807772150501923
+              },
+              {
+                "id": "UBIC-01",
+                "archivo": "DinoBot_Triceratops_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.17476148271018327
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    },
+    {
+      "pregunta": "¿Cómo crecía el Brachiosaurus?",
+      "respuesta": "El estudio microscópico de sus huesos se examina mediante la histología.",
+      "segundos": 2.438,
+      "diagnostico": {
+        "texto_sin_especies": "¿Cómo crecía?",
+        "texto_clasificado": "como crecia",
+        "intencion": "consultar_crecimiento",
+        "consultas": [
+          {
+            "pregunta": "¿Cómo crecía el Brachiosaurus?",
+            "intencion": "consultar_crecimiento",
+            "especies": [
+              "Brachiosaurus"
+            ]
+          }
+        ],
+        "especies_detectadas": [
+          "Brachiosaurus"
+        ],
+        "especies_contexto": [
+          "Brachiosaurus"
+        ],
+        "especies_disponibles": [
+          "Brachiosaurus"
+        ],
+        "especies_no_disponibles": [],
+        "generacion": [
+          {
+            "especie": "Brachiosaurus",
+            "estado": "generada",
+            "evidencia": [
+              {
+                "id": "CREC-01",
+                "archivo": "DinoBot_Brachiosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.19016350008744112
+              },
+              {
+                "id": "CREC-04",
+                "archivo": "DinoBot_Brachiosaurus_Libro_de_conocimiento_ampliado.docx",
+                "similitud": 0.14403746996865374
+              }
+            ]
+          }
+        ]
+      },
+      "errores": []
+    }
+  ],
+  "iguanodon_sin_cargar_modelo": true,
+  "segundos_carga": 3.579,
+  "casos_totales": 27,
+  "casos_con_error": 0,
+  "respuestas_generadas": 8
+}

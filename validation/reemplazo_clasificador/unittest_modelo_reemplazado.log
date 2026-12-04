@@ -1,0 +1,40 @@
+test_carga_en_otro_proceso_y_fuera_del_repositorio (test_carga_clasificador.TestCargaClasificador.test_carga_en_otro_proceso_y_fuera_del_repositorio) ... ok
+test_aclaracion (test_dialogo.TestDialogo.test_aclaracion) ... ok
+test_cambio_de_especie_conserva_la_pregunta_de_peso (test_dialogo.TestDialogo.test_cambio_de_especie_conserva_la_pregunta_de_peso) ... ok
+test_comparacion_conserva_la_relacion (test_dialogo.TestDialogo.test_comparacion_conserva_la_relacion) ... ok
+test_contexto (test_dialogo.TestDialogo.test_contexto) ... ok
+test_dataset (test_dialogo.TestDialogo.test_dataset) ... ok
+test_detector (test_dialogo.TestDialogo.test_detector) ... ok
+test_dos_especies_comparten_un_tema_y_otra_cambia (test_dialogo.TestDialogo.test_dos_especies_comparten_un_tema_y_otra_cambia) ... ok
+test_habitat_y_ubicacion_actual (test_dialogo.TestDialogo.test_habitat_y_ubicacion_actual) ... ok
+test_limpieza (test_dialogo.TestDialogo.test_limpieza) ... ok
+test_limpieza_en_dialogo (test_dialogo.TestDialogo.test_limpieza_en_dialogo) ... ok
+test_preguntas_con_sujeto_al_principio (test_dialogo.TestDialogo.test_preguntas_con_sujeto_al_principio) ... ok
+test_referentes_ambiguos_y_cambio_de_tema (test_dialogo.TestDialogo.test_referentes_ambiguos_y_cambio_de_tema) ... ok
+test_seguimiento_reemplaza_el_nombre_anterior (test_dialogo.TestDialogo.test_seguimiento_reemplaza_el_nombre_anterior) ... ok
+test_tres_temas_y_seguimiento (test_dialogo.TestDialogo.test_tres_temas_y_seguimiento) ... ok
+test_cambio_a_especie_sin_libro_y_regreso (test_especies_sin_libro.TestEspeciesSinLibro.test_cambio_a_especie_sin_libro_y_regreso) ... ok
+test_consulta_conjunta_incompleta_no_genera (test_especies_sin_libro.TestEspeciesSinLibro.test_consulta_conjunta_incompleta_no_genera) ... ok
+test_consultas_independientes_con_especie_sin_libro (test_especies_sin_libro.TestEspeciesSinLibro.test_consultas_independientes_con_especie_sin_libro) ... ok
+test_especie_con_libro_conserva_el_aviso_sin_evidencia (test_especies_sin_libro.TestEspeciesSinLibro.test_especie_con_libro_conserva_el_aviso_sin_evidencia) ... ok
+test_especie_sin_libro_tras_pregunta_pendiente (test_especies_sin_libro.TestEspeciesSinLibro.test_especie_sin_libro_tras_pregunta_pendiente) ... ok
+test_especies_sin_libro_muestran_la_lista_sin_generar (test_especies_sin_libro.TestEspeciesSinLibro.test_especies_sin_libro_muestran_la_lista_sin_generar) ... ok
+test_canibalismo_en_contexto_y_por_especie (test_generacion.TestGeneracion.test_canibalismo_en_contexto_y_por_especie) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:730: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_detalle_de_una_respuesta_breve (test_generacion.TestGeneracion.test_detalle_de_una_respuesta_breve) ... ok
+test_dieta_general_en_conversacion (test_generacion.TestGeneracion.test_dieta_general_en_conversacion) ... ok
+test_dieta_general_respeta_los_matices (test_generacion.TestGeneracion.test_dieta_general_respeta_los_matices) ... ok
+test_fragmentos_completos_y_carga_local (test_generacion.TestGeneracion.test_fragmentos_completos_y_carga_local) ... ok
+test_paquete_ausente_o_sin_ajuste (test_generacion.TestGeneracion.test_paquete_ausente_o_sin_ajuste) ... ok
+test_rasgos_anatomicos_y_preguntas_especificas (test_generacion.TestGeneracion.test_rasgos_anatomicos_y_preguntas_especificas) ... ok
+test_recuperacion_en_los_libros (test_generacion.TestGeneracion.test_recuperacion_en_los_libros) ... ok
+test_seguimientos_sobre_cuernos_con_evidencia (test_generacion.TestGeneracion.test_seguimientos_sobre_cuernos_con_evidencia) ... ok
+test_separar_longitud_altura_y_peso (test_generacion.TestGeneracion.test_separar_longitud_altura_y_peso) ... ok
+test_cambiar_y_limpiar_chats_independientes (test_interfaz.TestChats.test_cambiar_y_limpiar_chats_independientes) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 10.236s
+
+OK
