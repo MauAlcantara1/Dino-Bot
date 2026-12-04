@@ -1,6 +1,6 @@
 from pathlib import Path
 from joblib import load
-from .generacion import responder_consulta
+from .generacion import consulta_canibalismo, responder_consulta
 from .preprocesamiento import limpiar_texto
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -9,6 +9,8 @@ modelo = load(BASE_DIR / "models" / "clasificador_intenciones.joblib")
 def clasificar_intencion(frase):
     """Clasificar independientemente de la especie y de las respuestas disponibles."""
     frase = limpiar_texto(frase)
+    if consulta_canibalismo(frase):
+        return "consultar_alimentacion"
     vocabulario = getattr(modelo, "vocabulario_palabras_", modelo.named_steps["tfidfvectorizer"].vocabulary_)
     if not any(palabra in vocabulario for palabra in frase.split()):
         return None

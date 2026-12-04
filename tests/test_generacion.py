@@ -66,6 +66,41 @@ class TestGeneracion(unittest.TestCase):
         self.assertIn("toneladas", texto)
         self.assertIn(texto, generador.recuperar("cuánto pesaba?", "Triceratops", "consultar_tamano")[0]["texto"])
 
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_canibalismo_en_contexto_y_por_especie(self, tokenizer, modelo):
+        from intenciones.dialogo import procesar_mensaje
+        with patch.dict("os.environ", DINOBOT_PAQUETE=str(PAQUETE_PREDETERMINADO)):
+            _, contexto, _ = procesar_mensaje("T. rex")
+            texto, contexto, diag = procesar_mensaje("y era canibal?", contexto)
+            self.assertEqual(diag["intencion"], "consultar_alimentacion")
+            self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "ALIM-06")
+            self.assertIn("cuatro ejemplares", texto)
+            self.assertIn("marcas de dientes", texto)
+            self.assertIn("no se sabe si", texto)
+            texto, contexto, diag = procesar_mensaje("¿Y el Allosaurus?", contexto)
+            self.assertIn("Es posible", texto)
+            self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "ALIM-04")
+            texto, _, diag = procesar_mensaje("¿Y el Triceratops?", contexto)
+            self.assertIn("Triceratops", texto)
+            self.assertEqual(diag["generacion"][0]["estado"], "sin_evidencia")
+            self.assertFalse(diag["generacion"][0]["evidencia"])
+
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_detalle_de_una_respuesta_breve(self, tokenizer, modelo):
+        generador = Generador(PAQUETE_PREDETERMINADO)
+        tokenizer.return_value.decode.return_value = "Sí."
+        pregunta = "¿Tenía cresta el Parasaurolophus?"
+        texto, estado, fuentes = generador.responder(pregunta, "Parasaurolophus", "consultar_anatomia")
+        self.assertEqual(estado, "extractiva")
+        self.assertEqual([f["id"] for f in fuentes], ["ANAT-02"])
+        self.assertIn("conductos conectados con las vías nasales", texto)
+        completa = "Tenía una cresta ósea hueca con conductos conectados con las vías nasales."
+        tokenizer.return_value.decode.return_value = completa
+        texto, estado, _ = generador.responder(pregunta, "Parasaurolophus", "consultar_anatomia")
+        self.assertEqual((texto, estado), (completa, "generada"))
+
     def test_paquete_ausente_o_sin_ajuste(self):
         _, diag = self.consultar("¿Cuántos cuernos tenía?")
         self.assertEqual(diag[0]["estado"], "paquete_no_disponible")
