@@ -19,9 +19,13 @@ _bloqueo_carga = Lock()
 _CONSULTAS_GENERALES = {
     "consultar_alimentacion": (
         re.compile(
-            r"que (?:come|comen|comia|comian)|"
-            r"de que se (?:alimenta|alimentan|alimentaba|alimentaban)|"
-            r"(?:cual|como) (?:es|era) su dieta"
+            r"(?:hola )?(?:por favor )?"
+            r"(?:(?:(?:me (?:puedes|podrias) decir|(?:puedes|podrias) decirme|"
+            r"quiero saber|dime|cuentame) )?"
+            r"(?:que (?:come|comia)n?|de que se (?:alimenta|alimentaba)n?|"
+            r"(?:cual|como) (?:es|era) su (?:dieta|alimentacion))|"
+            r"(?:cuentame|hablame|explicame) (?:de )?(?:su )?(?:dieta|alimentacion))"
+            r"(?: por favor)?"
         ),
         "dieta",
     ),
@@ -69,12 +73,17 @@ def _medida_del_libro(pregunta, fragmento):
     return None
 
 
-def _tema_general(pregunta, intencion, titulos):
+# Solo los encabezados panorámicos, sin apartados específicos como «Dieta juvenil».
+_TITULO_DIETA = re.compile(r"dieta(?: carnivora| herbivora| omnivora)?")
+
+
+def _tema_general(sin_especies, intencion, titulos):
     if intencion not in _CONSULTAS_GENERALES:
         return None
     patron, tema = _CONSULTAS_GENERALES[intencion]
-    sin_especies, _ = extraer_multiples_dinosaurios(pregunta)
     if patron.fullmatch(limpiar_texto(sin_especies)):
+        if tema == "dieta":
+            return tema if any(_TITULO_DIETA.fullmatch(limpiar_texto(t)) for t in titulos) else None
         for titulo in titulos:
             if (limpiar_texto(titulo) + " ").startswith(tema + " "):
                 return tema
@@ -124,7 +133,7 @@ def _ampliar_respuesta_breve(respuesta, pregunta, intencion, fragmento):
     # contiene sus datos, o si la pregunta completa corresponde al encabezado.
     datos = _terminos_de_titulo(respuesta) - {"no", "si"}
     coincide_respuesta = bool(datos) and datos <= _terminos_de_titulo(oraciones[0])
-    if coincide_titulo or coincide_respuesta or _tema_general(pregunta, intencion, [titulo]):
+    if coincide_titulo or coincide_respuesta or _tema_general(sin_especies, intencion, [titulo]):
         return inicio
     return None
 
@@ -202,7 +211,7 @@ class Generador:
             orden = sorted(coincidencias, key=lambda i: scores[i], reverse=True)
             return [{**fragmentos[i], "similitud": float(scores[i])}
                     for i in orden[:self.top_k] if scores[i] > self.umbral]
-        tema = _tema_general(pregunta, intencion, titulos)
+        tema = _tema_general(sin_especie, intencion, titulos)
         vector = vectorizador.transform([tema or pregunta])
         if not vector.nnz:
             return []
@@ -213,6 +222,8 @@ class Generador:
         elif intencion == "consultar_anatomia":
             scores = _puntuar_rasgos(pregunta, titulos, scores)
         orden = np.argsort(-scores, kind="stable")
+        if tema == "dieta":
+            orden = [i for i in orden if _TITULO_DIETA.fullmatch(limpiar_texto(titulos[i]))]
         if intencion == "consultar_tamano":
             medida = medida_general(sin_especie)
             if medida:
@@ -249,6 +260,15 @@ class Generador:
                 detalle = oraciones[:2] + (oraciones[-1:] if len(oraciones) > 2 else [])
                 fuente = {k: primero[k] for k in ("id", "archivo", "similitud")}
                 return " ".join(detalle), "extractiva", [fuente]
+        if fragmentos and intencion == "consultar_alimentacion":
+            primero = fragmentos[0]
+            titulo = primero["texto"].partition(".")[0]
+            if _tema_general(sin_especie, intencion, [titulo]) == "dieta":
+                # El comienzo del apartado presenta la dieta y después la desarrolla.
+                oraciones = _oraciones_del_fragmento(primero)
+                if len(oraciones) >= 2:
+                    fuente = {k: primero[k] for k in ("id", "archivo", "similitud")}
+                    return " ".join(oraciones[:3]), "extractiva", [fuente]
         if fragmentos and intencion == "consultar_tamano":
             primero = fragmentos[0]
             medida = _medida_del_libro(pregunta, primero)

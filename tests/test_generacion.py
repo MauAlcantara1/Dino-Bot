@@ -48,6 +48,34 @@ class TestGeneracion(unittest.TestCase):
 
     @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
     @patch("transformers.AutoTokenizer.from_pretrained")
+    def test_dieta_general_en_conversacion(self, tokenizer, modelo):
+        from intenciones.dialogo import procesar_mensaje
+        with patch.dict("os.environ", DINOBOT_PAQUETE=str(PAQUETE_PREDETERMINADO)):
+            contexto = None
+            for pregunta in ("¿Qué comía el T. rex?", "¿Me puedes decir qué comía?", "Cuéntame de su dieta"):
+                with self.subTest(pregunta=pregunta):
+                    texto, contexto, diag = procesar_mensaje(pregunta, contexto)
+                    self.assertEqual(diag["intencion"], "consultar_alimentacion")
+                    self.assertEqual(diag["consultas"][0]["pregunta"], pregunta)
+                    generacion, = diag["generacion"]
+                    self.assertEqual(generacion["especie"], "Tyrannosaurus rex")
+                    self.assertEqual([f["id"] for f in generacion["evidencia"]], ["ALIM-01"])
+                    self.assertEqual(generacion["estado"], "extractiva")
+                    self.assertIn("tejidos de otros animales", texto)
+                    self.assertIn("fracturar huesos", texto)
+            _, _, diag = procesar_mensaje("¿Y era caníbal?", contexto)
+            self.assertEqual(diag["generacion"][0]["evidencia"][0]["id"], "ALIM-06")
+
+    def test_dieta_general_respeta_los_matices(self):
+        from intenciones.generacion import _tema_general
+        for pregunta in ("¿Qué comía cuando era joven?", "Cuéntame de su dieta de peces",
+                         "¿Qué comía y cómo cazaba?", "¿Comía a otros de su propia especie?"):
+            with self.subTest(pregunta=pregunta):
+                self.assertIsNone(_tema_general(pregunta, "consultar_alimentacion", ["Dieta carnívora"]))
+        self.assertIsNone(_tema_general("Qué comía", "consultar_alimentacion", ["Dieta juvenil"]))
+
+    @patch("transformers.AutoModelForSeq2SeqLM.from_pretrained")
+    @patch("transformers.AutoTokenizer.from_pretrained")
     def test_separar_longitud_altura_y_peso(self, tokenizer, modelo):
         generador = Generador(PAQUETE_PREDETERMINADO)
         casos = [
