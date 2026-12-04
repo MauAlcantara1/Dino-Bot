@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 modelo = load(BASE_DIR / "models" / "clasificador_intenciones.joblib")
 
 # Distancia mínima entre las dos mejores puntuaciones del SVM multiclase.
-UMBRAL_MARGEN = 0.06
+UMBRAL_MARGEN = 0.09
 _SIN_TEMA = frozenset(
     "a al algo como con cual cuales cuando cuanto cuanta cuantos cuantas de del donde "
     "dia dias dime decir decirme en es era eran esta estan estaba estaban estar esto fue "
