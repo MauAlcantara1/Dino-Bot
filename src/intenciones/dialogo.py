@@ -4,10 +4,11 @@ from .generacion import medida_general, responder_consulta
 from .pruebaDeteccionDino import ALIAS, extraer_multiples_dinosaurios
 from .deteccion_intencion import clasificar_intencion, modelo
 from .preprocesamiento import limpiar_texto
+from .seguimiento import pregunta_con_rasgo, rasgos, resolver_seguimiento
 
 
 def contexto_inicial():
-    return {"especies": [], "intencion_pendiente": None, "pregunta_pendiente": None}
+    return {"historial_preguntas": [], "especies": [], "intencion_pendiente": None, "pregunta_pendiente": None}
 
 
 # Una conjunción entre nombres pertenece a la lista de especies. Solo abre una
@@ -116,37 +117,12 @@ def procesar_mensaje(pregunta, contexto=None):
     nuevo_contexto["especies"] = especies
 
     generacion = []
-
-    consultas = _consultas_del_turno(
-        consulta,
-        intencion,
-        especies
-    )
-
-    # Caso 1: No existe una intención identificada.
+    consultas = _consultas_del_turno(consulta, intencion, especies)
     if len(consultas) == 1 and intencion is None:
-
-        respuestas = []
-
-        for especie in no_disponibles:
-            respuestas.append(respuesta_sin_libro(especie))
-
-            generacion.append({
-                "especie": especie,
-                "estado": "especie_no_disponible",
-                "evidencia": []
-            })
-
-        if disponibles:
-            temas = [
-                i.removeprefix("consultar_").replace("_", " ")
-                for i in modelo.classes_
-            ]
-
-            respuestas.append(
-                f"¿Qué te gustaría saber sobre "
-                f"{', '.join(disponibles)}?\n"
-                + "\n".join(f"- {tema}" for tema in temas)
+        if especies:
+            temas = [i.removeprefix("consultar_").replace("_", " ") for i in modelo.classes_]
+            respuesta = f"¿Qué te gustaría saber sobre {', '.join(especies)}?\n" + "\n".join(
+                f"- {tema}" for tema in temas
             )
 
         respuesta = (
@@ -246,6 +222,19 @@ def procesar_mensaje(pregunta, contexto=None):
                 )
 
         respuesta = "\n\n".join(respuestas)
+
+    # El historial pertenece a este chat. Una pregunta autónoma abre un tema
+    # nuevo; un pronombre solo retoma el último referente inequívoco.
+    referentes = []
+    if (len(consultas) == 1 and len(especies) == 1 and generacion
+            and any(g.get("evidencia") for g in generacion)):
+        texto_resuelto, _ = extraer_multiples_dinosaurios(consultas[0][0])
+        referentes = rasgos(texto_resuelto)
+        if not referentes and consultas[0][1] == "consultar_anatomia":
+            referentes = rasgos(respuesta)
+    turno = {"pregunta": pregunta.strip(), "consultas": [texto for texto, _, _ in consultas],
+             "especies": list(especies), "rasgos": referentes}
+    nuevo_contexto["historial_preguntas"] = [*historial[-9:], turno]
 
     diagnostico = {
         "texto_sin_especies": frase_original,
