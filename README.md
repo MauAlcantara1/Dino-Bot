@@ -40,6 +40,8 @@ Desde el panel lateral **Conversaciones**, pulsa **Nuevo chat** o selecciona uno
 
 En cada chat, DinoBot conserva los últimos diez turnos para interpretar seguimientos sobre partes del cuerpo. Por ejemplo, después de «¿Tenía tres cuernos el Triceratops?», puedes preguntar «¿Para qué los usaba?» y «¿Atacaba con ellos?». El diagnóstico muestra la pregunta con el rasgo recuperado. Si hay varios rasgos posibles, DinoBot pregunta a cuál te refieres.
 
+Si una pregunta carece de vocabulario temático conocido o el margen entre las dos mejores intenciones del SVM es inferior a 0.09, el chat pide una reformulación. Cuando hay una consulta anterior en ese chat, la recuerda y, si obtuvo una respuesta del libro, la muestra como referencia. Puedes continuar con la especie y el tema anteriores después de un rechazo.
+
 Despliega **Diagnóstico de la respuesta** para consultar el análisis del último turno del chat activo. Vuelve a pulsarlo para ocultarlo. El panel muestra la intención, las especies detectadas o recuperadas del contexto y los códigos de los fragmentos utilizados. Si una respuesta confunde longitud con peso, revisa qué fragmento del capítulo de tamaño recibió el generador. Las puntuaciones de similitud indican coincidencia con la consulta y no miden la veracidad científica de la respuesta.
 
 ## Componentes y datos
