@@ -70,12 +70,21 @@ def _consultas_del_turno(pregunta, intencion, especies):
     return consultas
 
 
+def respuesta_sin_libro(especies):
+    avisos = [f"Actualmente no dispongo de un libro sobre {especie}." for especie in especies]
+    return "\n".join(avisos) + "\n\nPuedes preguntarme sobre estos dinosaurios:\n" + "\n".join(
+        f"- {especie}" for especie in ALIAS
+    )
+
+
 def procesar_mensaje(pregunta, contexto=None):
     """Asocia cada consulta con su intención y sus especies antes de generar."""
     contexto = contexto or contexto_inicial()
     frase_original, detectadas = extraer_multiples_dinosaurios(pregunta)
     frase = limpiar_texto(frase_original)
     especies = detectadas or list(contexto["especies"])
+    disponibles = [especie for especie in especies if especie in ALIAS]
+    no_disponibles = [especie for especie in especies if especie not in ALIAS]
     intencion = "consultar_tamano" if medida_general(frase) else clasificar_intencion(frase)
     consulta = pregunta.strip()
     if intencion is None and detectadas and not frase:
@@ -93,7 +102,14 @@ def procesar_mensaje(pregunta, contexto=None):
         consulta = pregunta_con_rasgo(tipo, rasgo)
         intencion = "consultar_anatomia" if tipo == "uso" else "consultar_habitos"
     consultas = _consultas_del_turno(consulta, intencion, especies)
-    if tipo and not rasgo:
+    if especies and not disponibles:
+        # Una especie reconocida puede carecer de libro. No enviarla al modelo
+        # ni confundir esa ausencia con una consulta sin evidencia suficiente.
+        respuesta = ""
+        if len(consultas) == 1 and len(especies) == 1 and intencion:
+            reutilizable, _ = extraer_multiples_dinosaurios(consulta)
+            nuevo_contexto["ultima_consulta"] = (intencion, reutilizable)
+    elif tipo and not rasgo:
         nuevo_contexto["seguimiento_pendiente"] = tipo
         respuesta = ("¿A qué parte del cuerpo te refieres?" if len(especies) == 1
                      else "¿De qué dinosaurio y de qué parte del cuerpo hablas?")
@@ -101,17 +117,25 @@ def procesar_mensaje(pregunta, contexto=None):
     elif len(consultas) == 1 and intencion is None:
         if especies:
             temas = [i.removeprefix("consultar_").replace("_", " ") for i in modelo.classes_]
-            respuesta = f"¿Qué te gustaría saber sobre {', '.join(especies)}?\n" + "\n".join(
+            respuesta = f"¿Qué te gustaría saber sobre {', '.join(disponibles)}?\n" + "\n".join(
                 f"- {tema}" for tema in temas
             )
         else:
             respuesta = "¿Qué te gustaría saber sobre los dinosaurios?"
     elif not especies:
         nuevo_contexto.update(intencion_pendiente=intencion, pregunta_pendiente=consulta)
-        respuesta = "¿Sobre qué dinosaurio quieres saber?\n" + "\n".join(f"- {d}" for d in ALIAS)
+        respuesta = "Lo siento no entendi que dinosaurio buscas. Por el momento solo dispongo de los siguientes dinosaruios:\n" + "\n".join(f"- {d}" for d in ALIAS)
     else:
         respuestas = []
         for texto, tema, nombres in consultas:
+            if any(nombre not in ALIAS for nombre in nombres):
+                if any(nombre in ALIAS for nombre in nombres):
+                    respuestas.append(
+                        "No puedo resolver la consulta conjunta porque no dispongo "
+                        "de información sobre todos los dinosaurios mencionados. "
+                        "Puedes preguntar por separado sobre los disponibles."
+                    )
+                continue
             if tema is None:
                 respuestas.append(f"¿Qué te gustaría saber sobre {', '.join(nombres)}?")
                 continue
@@ -126,6 +150,14 @@ def procesar_mensaje(pregunta, contexto=None):
                 reutilizable, _ = extraer_multiples_dinosaurios(texto)
                 nuevo_contexto["ultima_consulta"] = (tema, reutilizable)
         respuesta = "\n\n".join(respuestas)
+
+    if no_disponibles:
+        aviso = respuesta_sin_libro(no_disponibles)
+        respuesta = aviso + ("\n\n" + respuesta if respuesta else "")
+        generacion.extend(
+            {"especie": especie, "estado": "especie_no_disponible", "evidencia": []}
+            for especie in no_disponibles
+        )
 
     # El historial pertenece a este chat. Una pregunta autónoma abre un tema
     # nuevo; un pronombre solo retoma el último referente inequívoco.
@@ -150,6 +182,8 @@ def procesar_mensaje(pregunta, contexto=None):
         ],
         "especies_detectadas": detectadas,
         "especies_contexto": especies,
+        "especies_disponibles": disponibles,
+        "especies_no_disponibles": no_disponibles,
         "generacion": generacion,
     }
     return respuesta, nuevo_contexto, diagnostico
